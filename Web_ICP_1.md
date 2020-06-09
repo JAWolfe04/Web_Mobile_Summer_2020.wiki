@@ -2,11 +2,13 @@
 * [Install Webstorm](#Install-Webstorm)
 * [Create Github Repo](#Create-Github-Repo)
 * [Create HTML Doc](#Create-HTML-Doc)
+* [Edit Readme](#Edit-Readme)
 * [Create Wiki](#Create-Wiki)
 * [Fork Repo](#Fork-Repo)
+* [Syncing Github](#Syncing-Github)
 * [Create Branch](#Create-Branch)
 * [Create Issue](#Create-Issue)
-* [Sync Repos](#Sync-Repos)
+* [Merging Repos](#Merging-Repos)
 * [Issues](#Issues)
 * [Youtube Video](#Youtube-Video)
 * [References](#References)
@@ -50,19 +52,40 @@ Next, the repo was cloned from Github into a local repo.
 
 ![Clone Repo](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson1/Documentation/Clone%20Repo.png)  
 <br/><br/><br/>
-Finally, folders were made in the repo for this lesson and within this folder a "Documentation" and "Sources" folders were created. The Documentation folder holds all of the screenshots used in this wiki and the Sources folder holds the Wbestorm project.  
+Finally, folders were made in the repo for this lesson and within this folder a "Documentation" and "Sources" folders were created. The Documentation folder holds all of the screenshots used in this wiki and the Sources folder holds the Webstorm project.  
+
 ![Folder Creation](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson1/Documentation/Create%202%20Folders.png)  
 
 # Create HTML Doc
 Now that the repo exists locally the Webstorm project can be created in the Sources folder. Then an HTML file called index.html can be created in the project.  
+
 ![Create HTML File](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson1/Documentation/New%20HTML%20File.png)  
 
+# Edit Readme
+A Readme was added to this lesson's folder and was edited in Webstorm to provide the list of exercises performed in this lesson.  
+
+![Readme Edit](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson1/Documentation/Edit%20README.png)
+
 # Create Wiki
+The creation of the wiki for the Web/Mobile Programming class lead to the creation of this wiki.  
+
+![Wiki Creation](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson1/Documentation/New%20Wiki.png)  
 
 # Fork Repo
+The Angular repo was forked for the purpose of this exercise then deleted.  
+
+![Fork Repo](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson1/Documentation/Forked%20Repo.png)  
+
+# Syncing Github
+Now that many things have been added to the local repo, the contents of it should be pushed to the remote Github repo.  
+
+![Syncing Repos Local](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson1/Documentation/Github%20Sync1.png)  
+<br/><br/><br/>
+![Syncing Repos Remote](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson1/Documentation/Github%20Sync2.png)  
+
 # Create Branch
 # Create Issue
-# Sync Repos
+# Merging Repos
 
 # Issues
 There are no issues encountered during this lesson
