@@ -7,6 +7,8 @@
 * [Create Branch](#Create-Branch)
 * [Create Issue](#Create-Issue)
 * [Sync Repos](#Sync-Repos)
+* [Issues](#Issues)
+* [Youtube Video](#Youtube-Video)
 * [References](#References)
 
 # Introduction
@@ -36,6 +38,12 @@ your first ICP (use the screenshots took in step3)
 # Create Branch
 # Create Issue
 # Sync Repos
+
+# Issues
+There are no issues encountered during this lesson
+
+# Youtube Video
+[![Video Demonstration](https://img.youtube.com/vi/##########/0.jpg)](https://www.youtube.com/watch?v=##########)
 
 # References
 No outside references were used in this lesson
