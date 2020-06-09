@@ -122,7 +122,7 @@ Finally, the local repo will need to be resynced with the remote repo:
 There are no issues encountered during this lesson
 
 # Youtube Video
-[![Video Demonstration](https://img.youtube.com/vi/##########/0.jpg)](https://www.youtube.com/watch?v=##########)
+[![Video Demonstration](https://img.youtube.com/vi/lkithnm0iv8/0.jpg)](https://www.youtube.com/watch?v=lkithnm0iv8)
 
 # References
 No outside references were used in this lesson
