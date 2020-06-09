@@ -31,9 +31,34 @@ your first ICP (use the screenshots took in step3)
 10. Sync both local repositories with the source and documentation folders with the remote repository
 
 # Install Webstorm
+The first task was to install Webstorm and provide evidence of it being on your computer. Webstorm had already been installed from a prior class so no installation was needed. An empty project was created as shown in the following screenshot.  
+
+![Webstorm Empty Project](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson1/Documentation/Webstorm%20Install.png)
+
 # Create Github Repo
+This exercise begins with the creation of a Github account. I already have a long standing account, so I am simply providing a screenshot of my account page.  
+
+![Github Account Page](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson1/Documentation/Create%20Github.png)  
+<br/><br/><br/>
+Next, a Github repo for this Web/Mobile Programming class was created.  
+
+![Creating Repo](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson1/Documentation/Create%20Repo1.png)  
+<br/><br/><br/>
+![Created Repo](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson1/Documentation/Create%20Repo2.png)  
+<br/><br/><br/>
+Next, the repo was cloned from Github into a local repo.  
+
+![Clone Repo](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson1/Documentation/Clone%20Repo.png)  
+<br/><br/><br/>
+Finally, folders were made in the repo for this lesson and within this folder a "Documentation" and "Sources" folders were created. The Documentation folder holds all of the screenshots used in this wiki and the Sources folder holds the Wbestorm project.  
+![Folder Creation](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson1/Documentation/Create%202%20Folders.png)  
+
 # Create HTML Doc
+Now that the repo exists locally the Webstorm project can be created in the Sources folder. Then an HTML file called index.html can be created in the project.  
+![Create HTML File](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson1/Documentation/New%20HTML%20File.png)  
+
 # Create Wiki
+
 # Fork Repo
 # Create Branch
 # Create Issue
