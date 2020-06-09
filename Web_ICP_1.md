@@ -84,8 +84,39 @@ Now that many things have been added to the local repo, the contents of it shoul
 ![Syncing Repos Remote](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson1/Documentation/Github%20Sync2.png)  
 
 # Create Branch
+In this exercise, I created a branch called "ICP1_Branch":  
+
+![Create Branch](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson1/Documentation/Create%20Branch.png)  
+
+<br/><br/><br/>
+Next, the branch was synced with the local branch and screenshots were added to it then pushed onto the remote branch. Now, this branch needs a pull request to be merged with the master branch.  
+
+![Branch Pull Request](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson1/Documentation/Create%20Branch%20Pull%20Request.png)
+
 # Create Issue
+In this exercise, I created an issue on Github and linked it to a pull request.  
+
+![Create Issue](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson1/Documentation/Post%20Issue.png)  
+
+<br/><br/><br/>
+Now that the issue has been created, it can be linked to the pull request made in the last exercise. Once the pull request linked to the issue has been merged, the issue will automatically be closed.  
+
+![Link Issue](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson1/Documentation/Linked%20PR%20to%20Issue.png)  
+
 # Merging Repos
+Now that the branches are complete and the issue has been linked to the branch, the branch can be merged with the master branch.  
+
+![Merge with Master](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson1/Documentation/Merge%20PR.png)  
+
+<br/><br/><br/>
+At this point, the ICP1_Branch can be deleted and any issues linked to this pull request will be closed.  
+
+![Merge and Delete](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson1/Documentation/Complete%20PR%20Merge%20and%20Delete%20Branch.png)  
+
+<br/><br/><br/>
+Finally, the local repo will need to be resynced with the remote repo:  
+
+![Resync with master](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson1/Documentation/Resync%20Master.png)
 
 # Issues
 There are no issues encountered during this lesson
