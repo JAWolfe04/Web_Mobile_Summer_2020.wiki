@@ -1,6 +1,8 @@
 * [Introduction](#Introduction)
 * [Issues](#Issues)
-* [Steps](#Steps)
+* [HTML Task](#HTML-Task)
+* [Google Task](#Google-Task)
+* [CSS Task](#CSS-Task)
 * [Youtube Video](#Youtube-Video)
 * [References](#References)
 
@@ -41,10 +43,96 @@ The purpose of this exercise is to utilize both HTML and CSS to design a color g
 Image II: cube-shaped color grid
 
 # HTML Task
+[HTML Source Code](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson2/Sources/HTMLTask/index.html)  
+
+The first part of this exercise requires the use of paragraphs. The following is a single instance of a use of a paragraph. For all remaining requirements that are performed multiple times, only a single occurrence will be shown and the complete source code is provided to review all occurrences. This web page contains 3 paragraph elements.  
+
+```HTML
+<p>The purpose of this <span class="exercise">exercise</span> is to utilize various components of HTML.</p>
+```
+
+The next requirement is headings of which there are 4 in this web page.  
+
+```HTML
+<h1>CSS Task</h1>
+```
+
+Next, we are to use ordered and unordered lists. There are 2 ordered lists with 4 items total and 3 unordered lists
+with a total of 12 items total.  
+
+```HTML
+<ol>
+    <li>Create an HTML document named "index.html".</li>
+    <li>
+        The page should contain
+    </li>
+    <ul>
+       <li>paragraphs</li>
+       <li>Headings</li>
+       <li>unordered list</li>
+       <li>ordered list</li>
+       <li>at least two div & span elements</li>
+       <li>at least four block and inline elements</li>
+       <li>images at appropriate locations in the HTML file and should be
+           clickable,i.e.,when you click the image, it should redirect you to the
+           location of the image in a new tab</li>
+       <li>any relevant video/YouTube video. The video should have controls
+           like play, pause, etc.</li>
+    </ul>
+</ol>
+```
+
+Next, there are 3 div elements and 3 span elements in this page that can be used by CSS to modify the appearance but is not done in this page as it was not needed.
+
+```HTML
+<div class="html_task">
+.
+.
+.
+</div>
+```
+
+```HTML
+<span class="exercise">exercise</span>
+```
+
+Then we are required to use at least 4 block and inline elements where in this page there are several paragraphs, lists, and divs for block elements and several span and strong elements for inline elements. Many of the elements have already been shown so only the the strong element will be shown.
+
+```HTML
+<li>As shown in the Image II, create a 'cube-shaped color grid' using HTML <strong>&lt;div&gt;</strong>,
+    <strong>&lt;span&gt;</strong> elements and CSS elements</li>
+```
+
+Next, there are 2 images in this page within <figure> to allow for easier captions and open a new tab to the source of the image when clicked.
+
+```HTML
+<figure>
+    <a href="https://raw.githubusercontent.com/JAWolfe04/Web_Mobile_Summer_2020/master/Web/Web_Lesson2/Sources/GoogleTask/ToDo.png" target="_blank">
+    <img src="https://raw.githubusercontent.com/JAWolfe04/Web_Mobile_Summer_2020/master/Web/Web_Lesson2/Sources/HTMLTask/Google_Task.png" alt="Google page"></a>
+    <figcaption>Image I: Google page with user details</figcaption>
+</figure>
+```
+
+The last requirement is to embed a video with controls, thus a youtube video was embedded with <iframe>.
+
+```HTML
+<iframe  width="854" height="480" src="https://www.youtube.com/embed/lkithnm0iv8"
+         allowfullscreen="allowfullscreen"
+         mozallowfullscreen="mozallowfullscreen"
+         msallowfullscreen="msallowfullscreen"
+         oallowfullscreen="oallowfullscreen"
+         webkitallowfullscreen="webkitallowfullscreen">
+    This browser is not supported for this video.
+</iframe>
+```
 
 # Google Task
+[Html Source Code]()  
+[CSS Source Code]()  
 
 # CSS Task
+[Html Source Code]()  
+[CSS Source Code]()  
 
 # Issues
 No issues were encountered during this lesson
