@@ -127,12 +127,120 @@ The last requirement is to embed a video with controls, thus a youtube video was
 ```
 
 # Google Task
-[Html Source Code]()  
-[CSS Source Code]()  
+[Html Source Code](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson2/Sources/GoogleTask/index.html)  
+[CSS Source Code](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson2/Sources/GoogleTask/style.css)  
+
+This exercise utilize many different icons that are stored on a spritesheet so that it can reduce the amount of server requests rather than having to request a different image for each icon.  
+
+![Icons Spritesheet](https://raw.githubusercontent.com/JAWolfe04/Web_Mobile_Summer_2020/master/Web/Web_Lesson2/Sources/GoogleTask/Icons.png)  
+
+The first part of this exercise is to replace the sign in button with a notification bell and user icon:  
+
+```HTML
+<li><button id="sign-in"><a href="#" id="sign-in-text">Sign in</a></button></li>
+```
+Is replaced with:  
+
+```HTML
+<li><a href="#"><div id="notification-icon" class="nav-bar-opacity"></div></a></li>
+<li><a href="#"><div id="user-icon" class="nav-bar-opacity"></div></a></li>
+```
+And the CSS for these buttons are:
+```CSS
+#notification-icon {
+  background-image: url("Icons.png");
+  width: 30px;
+  height: 30px;
+  background-position: 0px 0px;
+  background-size: 381px 318px;
+}
+
+#user-icon {
+  background-image: url("Icons.png");
+  width: 30px;
+  height: 30px;
+  background-position: -30px 0px;
+  background-size: 381px 318px;
+}
+```
+
+Then the "Google Search" and "I'm Feeling Lucky" buttons:  
+
+```HTML
+<div class="buttons">
+    <button name="Google-Search"><p>Google Search</p></button>
+    <button name="Feeling-Lucky"><p>I'm Feeling Lucky</p></button>
+</div>
+```
+Are replaced with:  
+
+```HTML
+<div class="previous_tabs">
+    <a href="#"><div id="previous_1"></div></a>
+    <a href="#"><div id="previous_2"></div></a>
+    <a href="#"><div id="previous_3"></div></a>
+    <a href="#"><div id="previous_4"></div></a>
+    <a href="#"><div id="previous_5"></div></a>
+    <a href="#"><div id="previous_6"></div></a>
+    <a href="#"><div id="previous_7"></div></a>
+    <a href="#"><div id="previous_8"></div></a>
+</div>
+```
+The stylizing involved changing the width and height of the main-content class to allow all of the previous windows to fit in the element from:  
+```CSS
+.main-content {
+  width: 450px;
+  height: 250px;
+}
+```
+
+And changed to:  
+
+```CSS
+.main-content {
+  width: 600px;
+  height: 300px;
+}
+```
+The left align for the speech link was changed from:  
+```CSS
+#speech-link img {
+  left: 388px;
+}
+```
+And changed to:  
+
+```CSS
+#speech-link img {
+  left: 550px;
+}
+```
+Then the previous grid was defined:  
+
+```CSS
+.previous_tabs {
+  margin-top: 25px;
+  height: 250px;
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: space-around;
+}
+```
+And each previous window element style was defined:  
+
+```CSS
+#previous_1 {
+  background-image: url("Icons.png");
+  width: 127px;
+  height: 106px;
+  background-position: -128px 0px;
+  background-size: 381px 318px;
+}
+```
 
 # CSS Task
 [Html Source Code]()  
-[CSS Source Code]()  
+[CSS Source Code]() 
 
 # Issues
 No issues were encountered during this lesson
