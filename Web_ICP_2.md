@@ -331,7 +331,7 @@ The final result looks like:
 No issues were encountered during this lesson
 
 # Youtube Video
-[![Video Demonstration](https://img.youtube.com/vi/##########/0.jpg)](https://www.youtube.com/watch?v=##########)
+[![Video Demonstration](https://img.youtube.com/vi/ZCAjXXOKWXQ/0.jpg)](https://www.youtube.com/watch?v=ZCAjXXOKWXQ)
 
 # References
 1. [HTML <figcaption> Tag](https://www.w3schools.com/tags/tag_figcaption.asp)
