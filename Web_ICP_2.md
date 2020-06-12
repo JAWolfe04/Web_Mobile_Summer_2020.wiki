@@ -125,6 +125,18 @@ The last requirement is to embed a video with controls, thus a youtube video was
     This browser is not supported for this video.
 </iframe>
 ```
+The result of the HTML section looks like:  
+![HTML Section](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson2/Documentation/HTML_Task.png)  
+
+The result of the Google Page section looks like:  
+![Google Section](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson2/Documentation/Google_Task.png)  
+
+The result of the CSS section looks like:  
+![CSS Section](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson2/Documentation/CSS_Task.png)  
+
+The result of the video section looks like:  
+
+![Video Section](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson2/Documentation/Video.png)
 
 # Google Task
 [Html Source Code](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson2/Sources/GoogleTask/index.html)  
@@ -237,10 +249,83 @@ And each previous window element style was defined:
   background-size: 381px 318px;
 }
 ```
+The final page looks like:  
+![Google Page](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson2/Documentation/Google_Page.png)
 
 # CSS Task
-[Html Source Code]()  
-[CSS Source Code]() 
+[Html Source Code](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson2/Sources/CSSTask/index.html)  
+[CSS Source Code](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson2/Sources/CSSTask/style.css)  
+
+This exercise required making a centered 3x3 grid with each block being a different color and a small space between each block. To accomplish this there are 3 parts, centering a grid, creating a 3x3 grid and assigning colors to each block.  
+
+For centering the grid:  
+
+```HTML
+<div class="color_grid_container">
+.
+.
+.
+</div>
+```
+Encapsulates the grid and the CSS provides the styling to center it:  
+
+```CSS
+.color_grid_container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Specify height to center vertically */
+    height: 500px;
+}
+Next, the creation of the 3x3 grid involves:  
+
+```HTML
+<div class="color_grid">
+.
+.
+.
+</div>
+```
+Which encapsulates the span elements for each block and defines the grid in the stylesheet:  
+
+```CSS
+.color_grid {
+    display: grid;
+    /* Makes a 3x3 grid with each block being 70px x 70px */
+    grid: 70px 70px 70px / 70px 70px 70px;
+    /* Space between blocks works well at 5px */
+    grid-gap: 5px;
+}
+```
+Finally, each block is set with a span and an id:  
+
+```HTML
+<div class="color_grid_container">
+    <!-- color_grid defines the grid of blocks defined in the stylesheet -->
+    <div class="color_grid">
+        <!-- 9 items to form a block grid with colors indicated in stylesheet -->
+        <span id="block_1"></span>
+        <span id="block_2"></span>
+        <span id="block_3"></span>
+        <span id="block_4"></span>
+        <span id="block_5"></span>
+        <span id="block_6"></span>
+        <span id="block_7"></span>
+        <span id="block_8"></span>
+        <span id="block_9"></span>
+    </div>
+</div>
+```
+This is the entire section of the HTML for the grid and as it shows the 9 spans define the blocks and each are set in the stylesheet:  
+
+```CSS
+.color_grid > #block_1 {
+    background-color: rgba(0, 0, 255, 1.0);
+}
+```
+The final result looks like:  
+
+![CSS Page](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson2/Documentation/CSS_Page.png)
 
 # Issues
 No issues were encountered during this lesson
