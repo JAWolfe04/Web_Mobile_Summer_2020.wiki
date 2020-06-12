@@ -277,6 +277,7 @@ Encapsulates the grid and the CSS provides the styling to center it:
     /* Specify height to center vertically */
     height: 500px;
 }
+```
 Next, the creation of the 3x3 grid involves:  
 
 ```HTML
