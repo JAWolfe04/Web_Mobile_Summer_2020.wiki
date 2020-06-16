@@ -1,7 +1,7 @@
 * [Introduction](#Introduction)
-* [Rock, Paper, Scissors](#Rock,-Paper,-Scissors)
+* [Rock, Paper, Scissors](#Rock-Paper-Scissors)
 * [Responsive Web Design](#Responsive-Web-Design)
-* [Issues](Issues)
+* [Issues](#Issues)
 * [Youtube Video](#Youtube-Video)
 * [References](#References)
 
