@@ -12,8 +12,12 @@
 # Responsive Web Design
 
 # Issues
+Text color provided for the Responsive Web Design page was not correct. Determined correct color with image editors.
+Text fonts suggested are not accurate, chose the closest which as Lato.
+Mock-up is not an accurate depiction of the expectations for the ICP.
 
 # Youtube Video
+[![Video Demonstration](https://img.youtube.com/vi/J73ruiht0ps/0.jpg)](https://www.youtube.com/watch?v=J73ruiht0ps)
 
 # References
 1. [BS4 Get Started](https://www.w3schools.com/bootstrap4/bootstrap_get_started.asp)
