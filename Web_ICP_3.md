@@ -26,13 +26,95 @@ The purpose of this task is to build a Rock, Paper, Scissors game through a dyna
 3. Hint: You can use a random number generator and conditional statements to build the application(by comparing the numbers)
 
 # Responsive Web Design
+[HTML Source Code](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson3/Sources/RWD%20Task/input/input.html)  
+[CSS Source Code](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson3/Sources/RWD%20Task/css/style.css)  
+
+The first step was to import Bootstrap and link custom CSS style file:  
+```HTML
+<!-- Latest compiled and minified CSS -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css">
+    <!-- jQuery library -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <!-- Latest compiled JavaScript -->
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.min.js"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" type="text/css" href="../css/style.css">
+```
+
+Next, the contents of the body were placed into a Bootstrap container and divided into rows and columns:  
+```HTML
+<body>
+<div class="container">
+    <div class="row">
+        <div class="col-lg-4"> Content...
+        </div>
+    </div>
+    .
+    .
+    .
+</div>
+</body>
+```
+
+Next the images were linked and made responsive by using the Bootstrap "img-fluid" class and also setting the width to 100% to fit to the width of the column:  
+```HTML
+<img class="img-fluid" src="../SampleImages/image.png" width="100%">
+```
+
+Then the custom CSS text classes were added to the texts that needed the styling with texts needing a dark gray getting "drkGrayText" and light gray getting "ltgrayText" and the correct text alignment was added to each element.  
+```HTML
+<h2 class="ltgrayText">Featured Work </h2>
+...
+<h3 class="drkGrayText text-center">FOG</h3>
+```
+
+The respective CSS definitions were also created. Lato was determined to be the closest font of the hints that matched the mock-up. The Lato font family was imported from Google Fonts.  
+```CSS
+@import url('https://fonts.googleapis.com/css?family=Lato');
+
+.ltgrayText {
+    font-family: Lato;
+    color: #BCBBBB;
+}
+
+.drkGrayText {
+     font-family: Lato;
+     color: #666656;
+}
+```
+
+Then a horizontal rule was added to the HTML and received styling reflecting the mock-up.  
+```CSS
+hr {
+    border-width:5px;
+    margin-top: 0px;
+}
+```
+
+Finally, personal information was added such as Name, position and featured projects:  
+```HTML
+<h1 class="drkGrayText text-right">JONATHAN WOLFE</h1>
+<h3 class="drkGrayText text-right">FULL-STACK DEVELOPER</h3>
+.
+.
+.
+<h3 class="drkGrayText text-center">FOG</h3>
+<p class="text-center"><a class="drkGrayText" href="https://github.com/JAWolfe04/Fog">
+                https://github.com/JAWolfe04/Fog</a></p>
+```
+
+The resulting web page appears as the following and is responsive to window resizing:  
+
+![RWD Page](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson3/Documentation/RWD_Task.png)
 
 # Rock, Paper, Scissors
+![Start Page](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson3/Documentation/RPS_Task_1.png)  
+![Finish Page](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson3/Documentation/RPS_Task_2.png)  
 
 # Issues
-Text color provided for the Responsive Web Design page was not correct. Determined correct color with image editors.
-Text fonts suggested are not accurate, chose the closest which as Lato.
-Mock-up is not an accurate depiction of the expectations for the ICP.
+* Text color provided for the Responsive Web Design page was not correct. Determined correct color with image editors.
+* Text fonts suggested are not accurate, chose the closest which as Lato.
+* Mock-up is not an accurate depiction of the expectations for the ICP.
 
 # Youtube Video
 [![Video Demonstration](https://img.youtube.com/vi/J73ruiht0ps/0.jpg)](https://www.youtube.com/watch?v=J73ruiht0ps)
