@@ -16,4 +16,5 @@
 # Youtube Video
 
 # References
-1. [Angular Router: A Complete Example (build a Bootstrap Navigation Menu)](https://blog.angular-university.io/angular-2-router-nested-routes-and-nested-auxiliary-routes-build-a-menu-navigation-system/)
+1. [Styling An Angular 10 Example App with Bootstrap 4](https://www.techiediaries.com/angular/style-angular-10-example-bootstrap-4/)
+2. [Bootstrap 4 Navigation Bar](https://www.w3schools.com/bootstrap4/bootstrap_navbar.asp)
