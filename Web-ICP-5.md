@@ -6,14 +6,49 @@
 * [References](#References)
 
 # Introduction
+There is no limit on details and creativity. You can add as many details as you can and create an attractive and interactive web page. The below images are only for reference. If possible, combine both the To-do and Countdown Timer in a single application.  
+
+#### To Do List
+Develop a basic to-do list application using Angular (not AngularJS) elements which are discussed and used in Use Case.  
+
+![ToDo Example](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson5/Documentation/ToDo_example.png)  
+
+#### Countdown Timer
+Develop a basic countdown timer application using Angular (not AngularJS) elements which are discussed and used in Use Case. The objective of Countdown Timer is to provide a continuously decrementingdisplay of the months, days, hours, minutes, and seconds to a user entered event.  
+
+![Timer Example](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson5/Documentation/Timer_example.png)  
+
+# Site Setup
+[Routing Module Code](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson5/Sources/ICP5/src/app/app-routing.module.ts)  
+[App HTML Code](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson5/Sources/ICP5/src/app/app.component.html)  
+[Angular Project Config File](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson5/Sources/ICP5/angular.json)  
+[Project Package JSON](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson5/Sources/ICP5/package.json)  
 
 # To Do App
+[Todo HTML Code](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson5/Sources/ICP5/src/app/todo/todo.component.html)  
+[Todo TS Code](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson5/Sources/ICP5/src/app/todo/todo.component.ts)  
+[Todo SCSS Code](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson5/Sources/ICP5/src/app/todo/todo.component.scss)  
+
+![Initial ToDo Page](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson5/Documentation/Todo_start.png)  
+![Items Added To List](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson5/Documentation/Todo_items_added.png)  
+![Items Completed](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson5/Documentation/Todo_items_completed.png)  
+![Items Removed](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson5/Documentation/Todo_items_trashed.png)  
 
 # Countdown Timer
+[Timer HTML Code](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson5/Sources/ICP5/src/app/timer/timer.component.html)  
+[Timer TS Code](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson5/Sources/ICP5/src/app/timer/timer.component.ts)  
+[Timer SCSS Code](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson5/Sources/ICP5/src/app/timer/timer.component.scss)  
+
+![Initial Timer Page](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson5/Documentation/Timer_Start.png)  
+![Select Time and Date](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson5/Documentation/Timer_Select.png)  
+![Countdown Running](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson5/Documentation/Timer_Running.png)  
 
 # Issues
+* Unclear how the To Do list is intended to function. I designed it to how it might work best.
+* Styling was very difficult to implement, even things like changing the background was not well documented.
 
 # Youtube Video
+[![Video Demonstration](https://img.youtube.com/vi/QkwU7roceso/0.jpg)](https://www.youtube.com/watch?v=QkwU7roceso)
 
 # References
 1. [Styling An Angular 10 Example App with Bootstrap 4](https://www.techiediaries.com/angular/style-angular-10-example-bootstrap-4/)
