@@ -1,4 +1,5 @@
 * [Introduction](#Introduction)
+* [Site Setup](#Site-Setup)
 * [To Do App](#To-Do-App)
 * [Countdown Timer](#Countdown-Timer)
 * [Issues](#Issues)
@@ -19,10 +20,79 @@ Develop a basic countdown timer application using Angular (not AngularJS) elemen
 ![Timer Example](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson5/Documentation/Timer_example.png)  
 
 # Site Setup
+[Project Package JSON](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson5/Sources/ICP5/package.json)  
+[Angular Project Config File](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson5/Sources/ICP5/angular.json)  
 [Routing Module Code](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson5/Sources/ICP5/src/app/app-routing.module.ts)  
 [App HTML Code](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson5/Sources/ICP5/src/app/app.component.html)  
-[Angular Project Config File](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson5/Sources/ICP5/angular.json)  
-[Project Package JSON](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson5/Sources/ICP5/package.json)  
+
+The first step was to create a new project with the command in the terminal:  
+
+```
+ng new ICP5
+```
+
+After entering this command, I was asked to specify if routing should be added, which I chose "yes", and the styling, which I chose SCSS. Next, I wanted to add Bootstrap so I added it to the project with the following command:  
+
+```
+npm install --save bootstrap jquery
+```
+
+Then I needed to add the Bootstrap styling to the Angular.json for it to be applied to the project:  
+```
+"architect": {
+  "build": {
+    "styles": [
+      "src/styles.css", 
+        "node_modules/bootstrap/dist/css/bootstrap.min.css"
+      ],
+      "scripts": [
+        "node_modules/jquery/dist/jquery.min.js",
+        "node_modules/bootstrap/dist/js/bootstrap.min.js"
+      ]
+    },
+}
+```
+
+Next, I created the Todo and Timer components to create a To Do List page and Countdown Clock page, respectively.  
+
+```
+ng generate component todo
+ng generate component timer
+```
+
+Then I added the following code to the routing module to provide page routing for the To Do List and Countdown Clock:
+```Typescript
+import { TimerComponent } from './timer/timer.component';
+import { TodoComponent } from './todo/todo.component';
+
+const routes: Routes = [
+  {
+    path: 'todo',
+    component: TodoComponent
+  },
+  {
+    path: 'timer',
+    component: TimerComponent
+  },
+  {
+    path: '',
+    redirectTo: '/todo',
+    pathMatch: 'full' }
+];
+```
+
+Last for the setup, I added code to the App component to create a navbar that uses the routing that I just created:  
+```HTML
+<nav class="navbar navbar-expand bg-dark navbar-dark">
+  <a class="navbar-brand" href="#">ICP 5</a>
+  <ul class="nav navbar-nav" routerLinkActive="active">
+    <li class="nav-item"><a class="nav-link" routerLink="todo">Todo</a></li>
+    <li class="nav-item"><a class="nav-link" routerLink="timer">Timer</a></li>
+  </ul>
+</nav>
+
+<router-outlet></router-outlet>
+```
 
 # To Do App
 [Todo HTML Code](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson5/Sources/ICP5/src/app/todo/todo.component.html)  
