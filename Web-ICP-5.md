@@ -99,9 +99,20 @@ Last for the setup, I added code to the App component to create a navbar that us
 [Todo TS Code](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson5/Sources/ICP5/src/app/todo/todo.component.ts)  
 [Todo SCSS Code](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson5/Sources/ICP5/src/app/todo/todo.component.scss)  
 
+The first page of the site is the To Do List and the following screenshot shows the initial display with a textbox and button for the user to input a task:  
+
 ![Initial ToDo Page](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson5/Documentation/Todo_start.png)  
+
+After the user clicks the submit button, the task is added to the list and another items can be added by entering a new task in the textbox and pressing submit again. The following screenshot shows a list with several items added:  
+
 ![Items Added To List](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson5/Documentation/Todo_items_added.png)  
+
+The user can click on an item to mark it as completed as show in the following screenshot where completed items are green and crossed-through:  
+
 ![Items Completed](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson5/Documentation/Todo_items_completed.png)  
+
+Lastly, items can be removed from the list by clicking the trash text as shown in the following screenshot where "Vaccum house" has been removed:  
+
 ![Items Removed](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson5/Documentation/Todo_items_trashed.png)  
 
 # Countdown Timer
@@ -109,8 +120,16 @@ Last for the setup, I added code to the App component to create a navbar that us
 [Timer TS Code](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson5/Sources/ICP5/src/app/timer/timer.component.ts)  
 [Timer SCSS Code](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson5/Sources/ICP5/src/app/timer/timer.component.scss)  
 
+The initial timer page is shown below with a textbox and button for the user to enter a time and date:  
+
 ![Initial Timer Page](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson5/Documentation/Timer_Start.png)  
+
+When the user clicks on the textbox, the user can either manually enter in the date or use the popup calendar and clock to select a time and date:  
+
 ![Select Time and Date](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson5/Documentation/Timer_Select.png)  
+
+After the submit button is clicked, the countdown clock is displayed with the time between now and the date displayed as well as displaying the target date:  
+
 ![Countdown Running](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson5/Documentation/Timer_Running.png)  
 
 # Issues
