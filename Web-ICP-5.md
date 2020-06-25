@@ -183,6 +183,80 @@ Lastly, items can be removed from the list by clicking the trash text as shown i
 [Timer TS Code](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson5/Sources/ICP5/src/app/timer/timer.component.ts)  
 [Timer SCSS Code](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson5/Sources/ICP5/src/app/timer/timer.component.scss)  
 
+The initial page consists of a heading for the page and an input group to accept user input for a target date including a textbox and a submit button. When the submit button is clicked, the function setTime is called:  
+
+```HTML
+<h1 class="heading_style mb-3">Countdown Clock</h1>
+
+<label for="target_date" style="color: white">Target Date:</label>
+<div class="input-group mb-4">
+    <input type="datetime-local" class="form-control" id="target_date" [(ngModel)]="target">
+    <div class="input-group-append">
+        <button class="btn btn-secondary" type="button" (click)="setTime()">Submit</button>
+    </div>
+</div>
+```
+
+The styling for this first section is mostly Bootstrap, but the header has styling specified to change the font color to white and center it:  
+
+```SCSS
+.heading_style {
+  color: white;
+  text-align: center;
+}
+```
+
+When the page is initialized, several variables are also initialized to hold the times and manage the countdown clock as well as the background being set:  
+
+```Typescript
+target: any;
+days: number;
+hours: number;
+minutes: number;
+seconds: number;
+stopped: boolean;
+started: boolean;
+
+ngOnInit(): void {
+    document.body.style.backgroundAttachment = 'fixed';
+    document.body.style.backgroundImage = 'linear-gradient(dodgerblue, darkblue)';
+    this.stopped = true;
+    this.started = false;
+}
+```
+
+When the function setTime is called, variables to indicate the counter should begin counting down are set and a regular event is scheduled to occur every seconds while the counter can count down to display a new count down:  
+
+```Typescript
+setTime() {
+    this.stopped = false;
+    this.started = true;
+    this.countTime();
+    interval(1000)
+        .pipe(takeWhile(() => this.stopped === false))
+        .subscribe(() => { this.countTime(); });
+}
+```
+
+The countTime function is called every second to display the countdown as long as the countdown is not negative. The display is updated by using the days, hours, minutes and seconds variables that are set in this function by taking the difference between the target time and current time and determining the amount of each unit in the time:  
+
+```typescript
+countTime() {
+    let time = new Date(this.target).getTime() - new Date().getTime();
+    if (time < 0) {
+        this.stopped = true;
+    } else {
+        this.days = Math.floor( time / 1000 / 60 / 60 / 24);
+        time -= this.days * 1000 * 60 * 60 * 24;
+        this.hours = Math.floor( time / 1000 / 60 / 60);
+        time -= this.hours * 1000 * 60 * 60;
+        this.minutes = Math.floor( time / 1000 / 60);
+        time -= this.minutes * 1000 * 60;
+        this.seconds = Math.floor( time / 1000);
+    }
+}
+```
+
 The initial timer page is shown below with a textbox and button for the user to enter a time and date:  
 
 ![Initial Timer Page](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson5/Documentation/Timer_Start.png)  
@@ -190,6 +264,87 @@ The initial timer page is shown below with a textbox and button for the user to 
 When the user clicks on the textbox, the user can either manually enter in the date or use the popup calendar and clock to select a time and date:  
 
 ![Select Time and Date](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson5/Documentation/Timer_Select.png)  
+
+Once the target date is set, the count down begins and is displayed to the screen. This display is all in 1 row with 4 evenly spaced columns to size dynamically to the screen and show the days, hours, minutes and seconds till the date and a border in-between each unit.  
+
+```HTML
+<div *ngIf="started" class="row mb-2">
+    <div class="col">
+        <p class="timer_numbers">{{days}}</p>
+        <p class="timer_units">Days</p>
+    </div>
+    <div class="col grad_border">
+        <p class="timer_numbers">{{hours}}</p>
+        <p class="timer_units">Hours</p>
+    </div>
+    <div class="col grad_border">
+        <p class="timer_numbers">{{minutes}}</p>
+        <p class="timer_units">Minutes</p>
+    </div>
+    <div class="col grad_border">
+        <p class="timer_numbers">{{seconds}}</p>
+        <p class="timer_units">Seconds</p>
+    </div>
+</div>
+```
+
+The styling for the numbers were done through .timer_numbers, time units via .timer_units and border with grad_border:  
+
+```SCSS
+.timer_numbers {
+  font-size: 10vw;
+  color: white;
+  text-align: center;
+  line-height: 9vw;
+  margin-bottom: 0px;
+}
+
+.timer_units {
+  color: white;
+  text-align: center;
+  text-transform: uppercase;
+  font-size: max(2vw, 12px);
+  margin-bottom: 0px;
+}
+
+.grad_border {
+  border-left-width: 3px;
+  border-left-style: solid;
+  border-image: linear-gradient(to bottom, transparent, white, transparent) 1 100%;
+}
+```
+
+In addition to the countdown, a horizontal rule separated the countdown from the formatted target date. The target date calls the getTime function to get a formatted target date:  
+
+```HTML
+<hr *ngIf="started" class="rule_gradient">
+<p *ngIf="started" class="timer_date">{{getTime()}}</p>
+```
+
+The styling for the horizontal rule is done through .rule_gradient and for the target date via .timer_date:  
+
+```SCSS
+.timer_date {
+  color: white;
+  text-align: center;
+  font-size: max(2vw, 12px);
+  font-weight: bold;
+}
+
+.rule_gradient {
+  height: 7px;
+  background-image: linear-gradient(darkblue, dodgerblue);
+  background-repeat: no-repeat;
+}
+```
+
+The function getTime returns a formatted string to display the target date:  
+
+```Typescript
+getTime(): string {
+    return formatDate(this.target, 'longDate', 'en-US');
+}
+```
 
 After the submit button is clicked, the countdown clock is displayed with the time between now and the date displayed as well as displaying the target date:  
 
