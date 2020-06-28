@@ -163,10 +163,88 @@ The recipeList is bound in the HTML to display the list of data:
 [Restaurant Search HTML](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson6/Sources/ICP6/src/app/search-restaurant/search-restaurant.component.html)  
 [Restaurant Search Typescript](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson6/Sources/ICP6/src/app/search-restaurant/search-restaurant.component.ts)  
 
+Like the recipe search page, the restaurant search starts with a header and input group with 2 textboxes and a button to accept a recipe and location from the user:  
 
+```HTML
+<div class="row">
+  <div class="col">
+    <h1 class="text-center">Search for a Restaurant</h1>
+    <div class="input-group mb-4">
+      <input class="form-control" placeholder="Recipe name" type="text" [(ngModel)]="recipeValue" (keyup)="setRecipes()">
+      <input class="form-control" placeholder="Place" type="text" [(ngModel)]="placeValue">
+      <button (click)="getVenues()" class="btn btn-primary" type="button">Search</button>
+    </div>
+  </div>
+</div>
+```
 
-![Initial Restaurant Search Page](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson6/Documentation/Restaurant_search_initial.png)
-![Restaurant Search Results](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson6/Documentation/Restaurant_search_results.png)
+![Initial Restaurant Search Page](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson6/Documentation/Restaurant_search_initial.png)  
+
+When the page is initialized, the location of the device is retrieved:  
+
+```Typescript
+ngOnInit() {
+    window.navigator.geolocation.getCurrentPosition(
+        position => {
+            this.geolocationPosition = position;
+            this.currentLat = position.coords.latitude;
+            this.currentLong = position.coords.longitude;
+    });
+}
+```
+
+Once the user presses the Search button, the getVenues function retrieves a list of restaurants from the Foursquare Places API:  
+
+```Typescript
+getVenues() {
+    if (this.placeValue != null && this.placeValue !== '' && this.recipeValue != null && this.recipeValue !== '') {
+        this.http.get('https://api.foursquare.com/v2/venues/search?query=' + this.recipeValue +
+            '&near=' + this.placeValue +
+            '&limit=5' +
+            '&client_id=3JP2T4W4MWPI5EWKSBGOVPAMDFSYF5B5JQPRR1QZPV0V3AB0' +
+            '&client_secret=NTQLQRBVG30UQA1QHZ33WEHBJMD53Z32RXQ1PLRMHHTTFTSJ' +
+            '&v=20200626')
+            .subscribe((data: any) => { this.venueList = data.response.venues; });
+    }
+}
+```
+
+The venueList is bound in the HTML to display the list of data:  
+
+```HTML
+<div class="row">
+  <div class="col">
+    <div *ngFor="let venue of venueList">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">{{ venue.name }}</h5>
+          <div class="row">
+            <div class="col-md-10">
+              <div class="venue_catagory" *ngFor="let category of venue.categories">
+                {{category.shortName}}
+              </div>
+              <address>
+                {{venue.location.formattedAddress[0]}}<br>
+                {{venue.location.formattedAddress[1]}}<br>
+                {{venue.location.formattedAddress[2]}}
+              </address>
+            </div>
+            <div class="col-md-2">
+              <a href="http://maps.google.com/maps?saddr={{currentLat}},{{currentLong}}
+                    &daddr={{venue.location.formattedAddress[0]}},
+                           {{venue.location.formattedAddress[1]}},
+                           {{venue.location.formattedAddress[2]}}">
+                <img src="../../assets/google.png" style="width: 30px; height: 30px;"></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+```
+
+![Restaurant Search Results](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson6/Documentation/Restaurant_search_results.png)  
 
 # Issues
 No issues were encountered during this ICP
