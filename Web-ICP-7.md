@@ -272,22 +272,97 @@ The following is the book list with 2 books in the database:
 ![Book List Page](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson7/Documentation/BookList.png)
 
 # Create Book
-[]()  
-[]()  
+[Create Book HTML](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson7/Sources/App/src/app/book-create/book-create.component.html)  
+[Create Book Typescript](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson7/Sources/App/src/app/book-create/book-create.component.ts)  
 
-![]()
+The Create Book page consists of a form allowing the user to submit a new book with the ISBN, Title, Author, Description, Publisher and Published Year. This page also contains a button to return to the Book List:  
 
-# Book-Details
-[]()  
-[]()  
+```html
+<div class="row">
+  <div class="col">
+    <button type="button" class="btn btn-primary my-3" routerLink="/books">Book List</button>
+    <form [formGroup]="bookForm" (ngSubmit)="onFormSubmit(bookForm.value)">
+      <div class="form-group">
+        <label for="isbn">ISBN</label>
+        <input type="text" class="form-control" placeholder="ISBN" id="isbn"
+               formControlName="isbn">
+      </div>
+      <div class="form-group">
+        <label for="title">Title</label>
+        <input type="text" class="form-control" placeholder="Title" id="title"
+               formControlName="title">
+      </div>
+      <div class="form-group">
+        <label for="author">Author</label>
+        <input type="text" class="form-control" placeholder="Author" id="author"
+               formControlName="author">
+      </div>
+      <div class="form-group">
+        <label for="description">Description</label>
+        <input type="text" class="form-control" placeholder="Description" id="description"
+               formControlName="description">
+      </div>
+      <div class="form-group">
+        <label for="publisher">Publisher</label>
+        <input type="text" class="form-control" placeholder="Publisher" id="publisher"
+               formControlName="publisher">
+      </div>
+      <div class="form-group">
+        <label for="published_year">Published Year</label>
+        <input type="text" class="form-control" placeholder="Published Year" id="published_year"
+               formControlName="published_year">
+      </div>
+      <button type="submit" class="btn btn-primary">Save</button>
+    </form>
+  </div>
+</div>
+```
 
-![]()
+The typescript initializes the form and validates entries the user has made. In addition, it has a method to submit the new book through the API.  
+
+```typescript
+bookForm: FormGroup;
+isbn = '';
+title = '';
+description = '';
+author = '';
+publisher = '';
+published_year = '';
+
+constructor(private router: Router, private api: ApiService, private formBuilder: FormBuilder) { }
+
+ngOnInit(): void {
+  this.bookForm = this.formBuilder.group({
+    isbn: [null, Validators.required],
+    title: [null, Validators.required],
+    description: [null, Validators.required],
+    author: [null, Validators.required],
+    publisher: [null, Validators.required],
+    published_year: [null, Validators.required]
+  });
+}
+
+onFormSubmit(form: NgForm) {
+  this.api.createBook(form);
+}
+```
+
+The following is the Create Book page:  
+![Create Book Page](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson7/Documentation/CreateBook.png)
+
+# Book Details
+[Book Details HTML](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson7/Sources/App/src/app/book-detail/book-detail.component.html)  
+[Book Details Typescript](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson7/Sources/App/src/app/book-detail/book-detail.component.ts)  
+
+The following is the Book Details page:  
+![Book Details Page](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson7/Documentation/BookDetails.png)
 
 # Edit Book
-[]()  
-[]()  
+[Edit Book HTML](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson7/Sources/App/src/app/book-edit/book-edit.component.html)  
+[Edit Book Typescript](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson7/Sources/App/src/app/book-edit/book-edit.component.ts)  
 
-![]()
+The following is the Edit Book page:  
+![Edit Book Page](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson7/Documentation/EditBook.png)
 
 # Issues
 No issues were encountered during this ICP
