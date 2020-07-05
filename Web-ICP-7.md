@@ -22,6 +22,8 @@ In the above use case, implement update and delete functionality (user should ab
 Note: Change the UI if you are going to use the given code  
 
 # Database
+[Web Server Code](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson7/Sources/Server/server.js)  
+
 The database used in this project was a local instance of MongoDB. It was setup as instructed in the class presentation and communicated only with a web server. The connection string for the database was stored in a Config.js and used by the web server. The web server used the Mongoose library to interface with the database. The first step of working with the database was to establish a connection:  
 
 ```javascript
@@ -89,8 +91,133 @@ The following is the database with 2 entries:
 ![MongoDB](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson7/Documentation/MongoDB.png)
 
 # Project Configuration
+[App Code](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson7/Sources/App/src/app/app.component.html)  
+[Routing Code](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson7/Sources/App/src/app/app-routing.module.ts)  
+
+The app used Bootstrap for all of the formatting. The main app files that were changed from their defaults were the app.component.html and app-routing.module.ts. The app.component.html consists of only the router outlet wrapped in a Bootstrap container.  
+
+```html
+<div class="container">
+  <router-outlet></router-outlet>
+</div>
+```
+
+In the routing modules, 4 component pages were added to the routing:  
+
+```typescript
+import { BookEditComponent } from './book-edit/book-edit.component';
+import { BookDetailComponent } from './book-detail/book-detail.component';
+import { BookCreateComponent } from './book-create/book-create.component';
+import { BookComponent } from './book/book.component';
+
+const routes: Routes = [
+  {
+    path: 'books',
+    component: BookComponent,
+    data: { title: 'Book List' }
+  },
+  {
+    path: 'book-details/:id',
+    component: BookDetailComponent,
+    data: { title: 'Book Details' }
+  },
+  {
+    path: 'book-create',
+    component: BookCreateComponent,
+    data: { title: 'Create Book' }
+  },
+  {
+    path: 'book-edit/:id',
+    component: BookEditComponent,
+    data: { title: 'Edit Book' }
+  },
+  { path: '',
+    redirectTo: '/books',
+    pathMatch: 'full'
+  }
+];
+```
 
 # API
+[API Service Code](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson7/Sources/App/src/app/services/api.service.ts)  
+[Web Server Code](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson7/Sources/Server/server.js)  
+
+The application used a service to provide an API to the components and connect to a web server that then routes to the MongoDB database. From the front-end the API would send either a get, post or delete request to the web server to modify the book data in the database:  
+
+```typescript
+getBooks(): Observable<any> {
+  return this.http.get(`${environment.serverURL}/getBooks`);
+}
+
+getBook(id: string): Observable<any> {
+  return this.http.get(`${environment.serverURL}/getBook/${id}`);
+}
+
+createBook(data) {
+  this.http.post(`${environment.serverURL}/createBook`, data).subscribe((res: any) => {
+    this.router.navigate(['/book-details', res._id]);
+  });
+}
+
+updateBook(id: string, data) {
+  this.http.put(`${environment.serverURL}/updateBook/${id}`, data).subscribe((res: any) => {
+    this.router.navigate(['/book-details', res._id]);
+  });
+}
+
+deleteBook(id: string) {
+  console.log(id);
+  this.http.delete(`${environment.serverURL}/deleteBook/${id}`)
+    .subscribe(() => { this.router.navigate(['/books']); });
+}
+```
+
+On the web server the requests were recieved with:
+
+```javascript
+const express = require('express');
+const cors = require('cors');
+const  bodyParser  =  require('body-parser');
+
+const app = express();
+const  router  =  express.Router();
+app.use(cors());
+
+router.use(bodyParser.urlencoded({ extended:  false }));
+router.use(bodyParser.json());
+
+// Message from pinging server
+router.get('/', (req, res) => {
+    res.status(200).send('This is an authentication server');
+});
+
+// Creates listener for http requests
+app.use(router);
+const  port  =  process.env.PORT  ||  3000;
+app.listen(port, () => {
+    console.log('Server listening at http://localhost:'  +  port);
+});
+
+router.get('/getBooks', (req, res, next) => {
+...
+});
+
+router.get('/getBook/:id', (req, res, next) => {
+...
+});
+
+router.post('/createBook', (req, res, next) => {
+...
+});
+
+router.put('/updateBook/:id', (req, res, next) => {
+...
+});
+
+router.delete('/deleteBook/:id', (req, res, next) => {
+...
+});
+```
 
 # List Books
 
