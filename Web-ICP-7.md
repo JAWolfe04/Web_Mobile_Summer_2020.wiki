@@ -354,12 +354,149 @@ The following is the Create Book page:
 [Book Details HTML](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson7/Sources/App/src/app/book-detail/book-detail.component.html)  
 [Book Details Typescript](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson7/Sources/App/src/app/book-detail/book-detail.component.ts)  
 
+The Book Details page displays the information about the book and has buttons allowing the user to navigate to the Edit Book page and a delete button allowing the user to delete the book from the database. The page also has a button navigating back to the Book List:  
+
+```HTML
+<div class="row">
+  <div class="col">
+    <button type="button" class="btn btn-primary my-3" routerLink="/books">Book List</button>
+    <div class="card" *ngIf="book !== undefined">
+      <div class="card-header">
+        <h2>{{book.title}}</h2>
+        <p class="card-subtitle">{{book.description}}</p>
+      </div>
+      <div class="card-body">
+        <dl>
+          <dt>ISBN:</dt>
+          <dd>{{book.isbn}}</dd>
+          <dt>Author:</dt>
+          <dd>{{book.author}}</dd>
+          <dt>Publisher:</dt>
+          <dd>{{book.publisher}}</dd>
+          <dt>Publish Year:</dt>
+          <dd>{{book.published_year}}</dd>
+          <dt>Update Date:</dt>
+          <dd>{{book.updated_date | date}}</dd>
+        </dl>
+        <button type="button" class="btn btn-primary" routerLink="/book-edit/{{book._id}}">Edit</button>
+        <button type="button" class="btn btn-warn" (click)="deleteBook(book._id)">Delete</button>
+      </div>
+    </div>
+  </div>
+</div>
+```
+
+The typescript loads the book data when the page loads and contains a method to delete the book if the user clicks delete.  
+
+```Typescript
+book: any;
+
+constructor(private route: ActivatedRoute, private api: ApiService) { }
+
+ngOnInit(): void {
+  this.api.getBook(this.route.snapshot.params.id)
+    .subscribe(data => {
+      this.book = data;
+  });
+}
+
+deleteBook(id) {
+  this.api.deleteBook(id);
+}
+```
+
 The following is the Book Details page:  
 ![Book Details Page](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson7/Documentation/BookDetails.png)
 
 # Edit Book
 [Edit Book HTML](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson7/Sources/App/src/app/book-edit/book-edit.component.html)  
 [Edit Book Typescript](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson7/Sources/App/src/app/book-edit/book-edit.component.ts)  
+
+Finally, the Edit Book page consists of a form with data entered into the fields from the database allowing the user to change the fields and submit the changes. In addition, there is a button allowing the user to return to the Book List page.
+
+```HTML
+<div class="row">
+  <div class="col">
+    <button type="button" class="btn btn-primary my-3" routerLink="/books">Book List</button>
+    <form [formGroup]="bookForm" (ngSubmit)="onFormSubmit(bookForm.value)">
+      <div class="form-group">
+        <label for="isbn">ISBN</label>
+        <input type="text" class="form-control" placeholder="ISBN" id="isbn"
+               formControlName="isbn">
+      </div>
+      <div class="form-group">
+        <label for="title">Title</label>
+        <input type="text" class="form-control" placeholder="Title" id="title"
+               formControlName="title">
+      </div>
+      <div class="form-group">
+        <label for="author">Author</label>
+        <input type="text" class="form-control" placeholder="Author" id="author"
+               formControlName="author">
+      </div>
+      <div class="form-group">
+        <label for="description">Description</label>
+        <input type="text" class="form-control" placeholder="Description" id="description"
+               formControlName="description">
+      </div>
+      <div class="form-group">
+        <label for="publisher">Publisher</label>
+        <input type="text" class="form-control" placeholder="Publisher" id="publisher"
+               formControlName="publisher">
+      </div>
+      <div class="form-group">
+        <label for="published_year">Published Year</label>
+        <input type="text" class="form-control" placeholder="Published Year" id="published_year"
+               formControlName="published_year">
+      </div>
+      <button type="submit" class="btn btn-primary">Save</button>
+    </form>
+  </div>
+</div>
+```
+
+The typescript initializes the form, applies the form validation then sets each value from the data for the book from the database. It also contains a method to allow the submission of the edited data.  
+
+```Typescript
+bookForm: FormGroup;
+isbn = '';
+title = '';
+description = '';
+author = '';
+publisher = '';
+published_year = '';
+
+constructor(private route: ActivatedRoute, private api: ApiService, private formBuilder: FormBuilder) { }
+
+ngOnInit(): void {
+  this.bookForm = this.formBuilder.group({
+    isbn: [null, Validators.required],
+    title: [null, Validators.required],
+    description: [null, Validators.required],
+    author: [null, Validators.required],
+    publisher: [null, Validators.required],
+    published_year: [null, Validators.required]
+  });
+  this.getBook(this.route.snapshot.params.id);
+}
+
+onFormSubmit(form: NgForm) {
+  this.api.updateBook(this.route.snapshot.params.id, form);
+}
+
+getBook(id) {
+  this.api.getBook(id).subscribe(data => {
+    this.bookForm.setValue({
+      isbn: data.isbn,
+      title: data.title,
+      description: data.description,
+      author: data.author,
+      publisher: data.publisher,
+      published_year: data.published_year
+    });
+  });
+}
+```
 
 The following is the Edit Book page:  
 ![Edit Book Page](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson7/Documentation/EditBook.png)
