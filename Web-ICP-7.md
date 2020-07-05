@@ -220,12 +220,74 @@ router.delete('/deleteBook/:id', (req, res, next) => {
 ```
 
 # List Books
+[Book List HTML](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson7/Sources/App/src/app/book/book.component.html)  
+[Book List Typescript](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson7/Sources/App/src/app/book/book.component.ts)  
+
+The main page of the app list the books in the database. The page consists of a button linking to the page to create a new book entry and a table of book entries with each ISBN, Title and Author and clicking on an entry will navigate to that book entry's details page.
+
+```html
+<div class="row my-3">
+  <div class="col">
+    <button type="button" class="btn btn-primary" routerLink="/book-create">Add Book</button>
+  </div>
+</div>
+<div class="row">
+  <div class="col">
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>ISBN</th><th>Title</th><th>Author</th>
+        </tr>
+      </thead>
+      <tbody>
+      <tr *ngFor="let book of books" routerLink="/book-details/{{book._id}}">
+        <td>{{book.isbn}}</td>
+        <td>{{book.title}}</td>
+        <td>{{book.author}}</td>
+      </tr>
+      </tbody>
+    </table>
+</div>
+</div>
+```
+
+The only added code to the typescript is a call to a method in the API to retrieve the book entries from the database when the page loads:
+
+```typescript
+books: any;
+
+constructor(private api: ApiService) { }
+
+ngOnInit(): void {
+  this.api.getBooks()
+    .subscribe(res => {
+      this.books = res;
+    }, err => {
+      console.log(err);
+    });
+}
+```
+
+The following is the book list with 2 books in the database:  
+![Book List Page](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Web/Web_Lesson7/Documentation/BookList.png)
 
 # Create Book
+[]()  
+[]()  
+
+![]()
 
 # Book-Details
+[]()  
+[]()  
+
+![]()
 
 # Edit Book
+[]()  
+[]()  
+
+![]()
 
 # Issues
 No issues were encountered during this ICP
