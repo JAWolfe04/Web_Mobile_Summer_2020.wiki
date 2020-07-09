@@ -23,9 +23,139 @@ Refer the example output: Don't limit yourself to given example screens and you 
 [Login Page Java](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson8/Sources/ICP8/app/src/main/java/com/webmobile/icp8/MainActivity.java)  
 [Strings](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson8/Sources/ICP8/app/src/main/res/values/strings.xml)  
 
-![Login Page](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson8/Documentation/LoginScreen.png)
-![Empty User Name](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson8/Documentation/EmptyUsername.png)
-![Empty Password](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson8/Documentation/EmptyPassword.png)
+The login page consists of a page heading, two text boxes and a button. The user is able to enter their username and password into each respective text box then press the button to attempt to login if the combination is correct otherwise the user will see a message indicating the login was unsuccessful. All text in the applications use the [strings.xml](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson8/Sources/ICP8/app/src/main/res/values/strings.xml) to handle localisations and avoid hard-coding the words in English.  
+
+```xml
+<resources>
+    <string name="app_name">ICP8</string>
+    <string name="login_title">Login Screen</string>
+    <string name="login_name_hint">Enter your User Name</string>
+    <string name="login_password_hint">Enter your Password</string>
+    <string name="login_button">LOGIN</string>
+    <string name="home_title">Home Screen</string>
+    <string name="logoff_button">LOGOUT</string>
+</resources
+```
+
+The first component is the page heading which was centered between the username text box and the top of the screen with a 16 pixel buffer, the text was set to the login_title key in the strings.xml and the size was increased to 36 pixels.  
+
+```xml
+<TextView
+    android:id="@+id/textView"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="16dp"
+    android:layout_marginBottom="16dp"
+    android:text="@string/login_title"
+    android:textSize="36sp"
+    app:layout_constraintBottom_toTopOf="@+id/editTextUsername"
+    app:layout_constraintEnd_toEndOf="parent"
+    app:layout_constraintHorizontal_bias="0.5"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintTop_toTopOf="parent" />
+```
+
+The next components are the text boxes for the username and password. The username text box was set with a 16 pixel buffer around it, 300 pixels wide, positioned 43% vertically and a hint referencing the login_name_hint key in the strings.xml. The password text box was set with a 16 pixel buffer around it, 300 pixels wide, 40 pixels below the username text box and a hint referencing the login_password_hint key in the strings.xml.:  
+
+```xml
+<EditText
+    android:id="@+id/editTextUsername"
+    android:layout_width="300dp"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="16dp"
+    android:layout_marginLeft="16dp"
+    android:layout_marginEnd="16dp"
+    android:layout_marginRight="16dp"
+    android:autofillHints=".AUTOFILL_HINT_USERNAME"
+    android:ems="10"
+    android:hint="@string/login_name_hint"
+    android:inputType="textPersonName"
+    app:layout_constraintBottom_toBottomOf="parent"
+    app:layout_constraintEnd_toEndOf="parent"
+    app:layout_constraintHorizontal_bias="0.506"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintTop_toTopOf="parent"
+    app:layout_constraintVertical_bias="0.43" />
+
+<EditText
+    android:id="@+id/editTextPassword"
+    android:layout_width="300dp"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="16dp"
+    android:layout_marginLeft="16dp"
+    android:layout_marginTop="40dp"
+    android:layout_marginEnd="16dp"
+    android:layout_marginRight="16dp"
+    android:autofillHints=".AUTOFILL_HINT_PASSWORD"
+    android:ems="10"
+    android:hint="@string/login_password_hint"
+    android:inputType="textPassword"
+    app:layout_constraintEnd_toEndOf="parent"
+    app:layout_constraintHorizontal_bias="0.506"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintTop_toBottomOf="@+id/editTextUsername" />
+```
+
+The last component is the login button that was centered between the bottom of the password text box and the bottom of the screen with a 16 pixel buffer, the text is set to the login_button in the strings.xml and the onClick property calls the login function from the MainActivity.java:  
+
+```xml
+<Button
+    android:id="@+id/button"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="16dp"
+    android:layout_marginBottom="16dp"
+    android:background="#017A6F"
+    android:onClick="login"
+    android:text="@string/login_button"
+    android:textColor="#FFFFFF"
+    app:layout_constraintBottom_toBottomOf="parent"
+    app:layout_constraintEnd_toEndOf="parent"
+    app:layout_constraintHorizontal_bias="0.5"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintTop_toBottomOf="@+id/editTextPassword" />
+```
+
+In the MainActivity.java, I created a login function that retrieves the username and password text box values then checks if they are not empty, if they are then a message is posted, and if they equal admin and password, if not a message is posted.  
+
+```java
+public void login(View view) {
+    EditText username_view = (EditText)findViewById(R.id.editTextUsername);
+    EditText password_view = (EditText)findViewById(R.id.editTextPassword);
+    String username = username_view.getText().toString();
+    String password = password_view.getText().toString();
+
+    if(username.isEmpty()) {
+        Toast empty_name = Toast.makeText(getApplicationContext(),
+            "Username Required", Toast.LENGTH_SHORT);
+        empty_name.show();
+    } else if(password.isEmpty()) {
+        Toast empty_password = Toast.makeText(getApplicationContext(),
+                "Password Required", Toast.LENGTH_SHORT);
+        empty_password.show();
+    } else if(username.equals("admin") && password.equals("password")){
+        startActivity(new Intent(this, Home.class));
+    } else {
+        Toast incorrect_login = Toast.makeText(getApplicationContext(),
+               "Invalid Username/Password", Toast.LENGTH_SHORT);
+        incorrect_login.show();
+    }
+}
+```
+The following page is the initial login page:  
+
+![Login Page](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson8/Documentation/LoginScreen.png)  
+
+This page shows the message from an empty username:  
+
+![Empty User Name](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson8/Documentation/EmptyUsername.png)  
+
+This screenshot shows the messgae from an empty password:  
+
+![Empty Password](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson8/Documentation/EmptyPassword.png)  
+
+This shows the message for an invalid username/password combo:  
+
 ![Invalid Username/password](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson8/Documentation/InvalidEntry.png)
 
 # Home Page
