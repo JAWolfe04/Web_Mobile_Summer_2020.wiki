@@ -163,6 +163,67 @@ This shows the message for an invalid username/password combo:
 [Home Page Java](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson8/Sources/ICP8/app/src/main/java/com/webmobile/icp8/Home.java)  
 [Strings](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson8/Sources/ICP8/app/src/main/res/values/strings.xml)  
 
+The home page consists of a heading text, an image in the center of the page and a logoff button. Like the Login page, the home page also references keys in the [strings.xml](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson8/Sources/ICP8/app/src/main/res/values/strings.xml) for localisations. The first element is the image that is centered horizontally and vertically and shows the android icon:  
+
+```xml
+<ImageView
+    android:id="@+id/imageView"
+    android:layout_width="189dp"
+    android:layout_height="204dp"
+    app:layout_constraintBottom_toBottomOf="parent"
+    app:layout_constraintEnd_toEndOf="parent"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintTop_toTopOf="parent"
+    app:srcCompat="@android:mipmap/sym_def_app_icon" />
+```
+
+The next element is the page heading that is centered horizontally and vertically between the top of the screen and the image, the text refers to the home_title key in the strings.xml and the font size is set to 36 pixels:  
+
+```xml
+<TextView
+    android:id="@+id/textViewHomeTitle"
+    android:layout_width="222dp"
+    android:layout_height="47dp"
+    android:layout_marginTop="16dp"
+    android:layout_marginBottom="16dp"
+    android:text="@string/home_title"
+    android:textSize="36sp"
+    app:layout_constraintBottom_toTopOf="@+id/imageView"
+    app:layout_constraintEnd_toEndOf="parent"
+    app:layout_constraintHorizontal_bias="0.497"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintTop_toTopOf="parent" />
+```
+
+The logoff button is horizontally centered, centered between the bottom of the image and the bottom of the screen, sized to the text contents, the text references the logoff_button key in the strings.xml and the onClick property calls the Logoff function:  
+
+```xml
+<Button
+    android:id="@+id/button2"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="16dp"
+    android:layout_marginBottom="16dp"
+    android:background="#C30505"
+    android:onClick="Logoff"
+    android:text="@string/logoff_button"
+    android:textColor="#FFFFFF"
+    app:layout_constraintBottom_toBottomOf="parent"
+    app:layout_constraintEnd_toEndOf="parent"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintTop_toBottomOf="@+id/imageView" />
+```
+
+To apply the functionality to the logoff button, a Logoff function was created in Home.java to navigate back to the Login page:  
+
+```java
+public void Logoff(View view) {
+    startActivity(new Intent(this, MainActivity.class));
+}
+```
+
+The following is a screenshot of the home page:  
+
 ![Home Page](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson8/Documentation/HomeScreen.png)
 
 # Issues
