@@ -1,4 +1,8 @@
 * [Introduction](#Introduction)
+* [Main Page](#Main-Page)
+* [Summary Page](#Summary-Page)
+* [Order Page](#Order-Page)
+* [Localisation](#Localisation)
 * [Issues](#Issues)
 * [Youtube Video](#Youtube-Video)
 * [References](#References)
@@ -22,9 +26,19 @@ Refer the example output: Don't limit yourself to given example screens and you 
 
 ![Example Pizza App](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson9/Documentation/Examples.png)
 
+# Main Page
+
+# Summary Page
+
+# Order Page
+
+# Localisation
+
 # Issues
+It trying to implement the emailing functionality, I found that if I navigated to another activity the emailing would never finish.
 
 # Youtube Video
 [![Video Demonstration](https://img.youtube.com/vi/LHPI_Hm5imE/0.jpg)](https://www.youtube.com/watch?v=LHPI_Hm5imE)
 
 # References
+1. [Passing Data Between Activities in Android Application— For Beginners](https://medium.com/@gowthamy/passing-data-between-activities-in-android-application-for-beginners-1313a6cbb55a)
