@@ -357,7 +357,64 @@ This page show what the page looks like when the user has entered all desired th
 [Summary Page XML](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson9/Sources/PizzaApp/app/src/main/res/layout/activity_summary.xml)  
 [Summary Page Java](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson9/Sources/PizzaApp/app/src/main/java/com/webmobile/pizzaapp/SummaryActivity.java)  
 
+This page is constructed with solely nested linear layouts. It contains a page heading and the rest of the contents are in a scroll area. These contents are a text view for dynamically displaying the customer's order, a text view showing the pricing for each item, an image and a button to return to the order page. The first component are the text views for the heading, the customer's order and the pricing:  
 
+```xml
+<TextView
+    android:id="@+id/textSummaryHeading"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:text="Order Summary"
+    android:textSize="36sp" />
+
+<TextView
+    android:id="@+id/textSummary"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:textSize="18sp"
+    android:paddingVertical="16sp"/>
+
+<TextView
+    android:id="@+id/textPrices"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:text="@string/pizza_pricing" /
+```
+
+Next is an image of a pizza and a button for returning to the order page:  
+```xml
+<ImageView
+    android:id="@+id/imageView"
+    android:layout_width="match_parent"
+    android:layout_height="194dp"
+    app:srcCompat="@mipmap/pizza_icon_foreground" />
+
+<Button
+    android:id="@+id/buttonToOrder"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:onClick="gotoOrder"
+    android:text="GO TO ORDER" />
+```
+
+The implementation of the java functions for these elements are very simple. The first component implemented in the java is the message retrieval from the order page that was sent from summarizing the order, which is then set as the text in the textSummary text view:  
+
+```java
+Intent summaryIntent = getIntent();
+String summaryMessage = summaryIntent.getStringExtra("summary");
+TextView summaryText = findViewById(R.id.textSummary);
+summaryText.setText(summaryMessage);
+```
+
+The other is simply the button functionality which is just a back button returning to the prior page:  
+
+```java
+public void gotoOrder(View view) {
+    finish();
+}
+```
+
+This screenshot is the summary page:  
 
 ![Summery Page](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson9/Documentation/Order_page.png)
 
@@ -365,10 +422,105 @@ This page show what the page looks like when the user has entered all desired th
 [Confirmation Page XML](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson9/Sources/PizzaApp/app/src/main/res/layout/activity_confirmation.xml)  
 [Confirmation Page Java](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson9/Sources/PizzaApp/app/src/main/java/com/webmobile/pizzaapp/ConfirmationActivity.java)  
 
+This page is similar to the Summary page but adds a checkbox to indicate if the customer would like a confirmation email, a text box to enter the email and the button sends the order. If the user does not decide to check the confirmation email, the user is send to the main page and it is empty, but if the customer enter the email info then they are directed to the email application. The first components of this page are implemented exactly the same way as the Summary page and omitted for that reason. The next component is the email info involving a checkbox and edit text:  
 
+```xml
+<CheckBox
+    android:id="@+id/checkboxEmail"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:checked="false"
+    android:onClick="showEmailBox"
+    android:text="Send Confirmation Email" />
+
+<EditText
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:hint="Enter your Email"
+    android:id="@+id/editTextEmail"
+    android:visibility="gone"/>
+```
+
+The last component was simply a button:
+
+```xml
+<Button
+    android:id="@+id/buttonToOrder"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:onClick="submitOrder"
+    android:text="SEND ORDER" />
+```
+
+To implement functionality to this page, a few functions were created or extended. The first part is to initialize the page, which involved retrieving the message passed from the main page and both saving it to pass on in the email and displaying it to the page:  
+
+```java
+String orderMessage = "";
+String Customer = "";
+
+@Override
+protected void onCreate(Bundle savedInstanceState) {
+    super.onCreate(savedInstanceState);
+    setContentView(R.layout.activity_confirmation);
+
+    Intent summaryIntent = getIntent();
+    orderMessage = summaryIntent.getStringExtra("summary");
+    Customer = summaryIntent.getStringExtra("customer");
+    TextView summaryText = findViewById(R.id.textSummary);
+    summaryText.setText(orderMessage);
+}
+```
+
+The next function toggles the visibility of the email info edit box:  
+
+```java
+boolean hideEmailBox = true;
+
+public void showEmailBox(View view) {
+    hideEmailBox = !hideEmailBox;
+    EditText emailBox = findViewById(R.id.editTextEmail);
+    if(hideEmailBox)
+        emailBox.setVisibility(View.GONE);
+    else
+        emailBox.setVisibility(View.VISIBLE);
+}
+```
+
+Last, was a function to prepare an email if the user wants one, otherwise it navigates to then main page:  
+
+```java
+public void submitOrder(View view) {
+    CheckBox emailCheck = findViewById(R.id.checkboxEmail);
+    if(emailCheck.isChecked()) {
+        EditText emailBox = findViewById(R.id.editTextEmail);
+        String emailMessage = "mailto:" + emailBox.getText().toString() +
+            "?cc=" +
+            "&subject=" + Uri.encode("Order Confirmation Do Not Reply") +
+            "&body=" + Uri.encode("Dear " + Customer + ",\n\n" +orderMessage);
+
+        Intent emailIntent = new Intent(Intent.ACTION_SENDTO);
+        emailIntent.setData(Uri.parse(emailMessage));
+
+        try {
+            startActivity(emailIntent);
+        } catch (ActivityNotFoundException e) {
+            Toast.makeText(this, "Unable To Send Email", Toast.LENGTH_SHORT).show();
+        }
+    } else
+        startActivity(new Intent(this, MainActivity.class));
+}    
+```
+
+This screenshot is the initial Confirmation page:  
 
 ![Initial Order Page](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson9/Documentation/Summary_Initial.png)
+
+This is the Confirmation page with email info entered:  
+
 ![Order Page with Email](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson9/Documentation/Order_Email.png)
+
+This is the email application showing the email generated:  
+
 ![Email Notification](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson9/Documentation/Email_notification.png)
 
 # Localisation
