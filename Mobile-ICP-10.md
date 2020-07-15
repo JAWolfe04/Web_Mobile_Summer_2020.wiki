@@ -38,3 +38,4 @@ Create a mobile application with the following requirements.
 # Youtube Video
 
 # References
+1. [HttpURLConnection: Android Tutorial](https://blog.codavel.com/how-to-integrate-httpurlconnection)
