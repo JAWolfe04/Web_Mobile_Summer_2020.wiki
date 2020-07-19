@@ -41,15 +41,69 @@ We have provided most of the code and you can update the given source code to co
 
 ![Storage Example](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson11/Documentation/StorageExample.png)  
 
+# Project Setup
+[AndroidManifest.xml](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson11/Sources/app/src/main/AndroidManifest.xml)  
+[google_maps_api.xml](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson11/Sources/app/src/main/res/values/google_maps_api.xml)  
+
+Most of the project did not require many additions to get the app to the desired state. This wiki will only discuss the parts that were added. The first part was the adding permissions and google maps key, which is stored in the google_maps_api.xml:  
+
+AndroidManifest.xml  
+```xml
+<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+<uses-permission android:name="android.permission.INTERNET" />
+<uses-permission android:name="android.permission.RECORD_AUDIO" />
+<uses-permission android:name="android.permission.CAMERA" />
+<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+
+<meta-data
+    android:name="com.google.android.geo.API_KEY"
+    android:value="@string/google_maps_key" />
+```
+
+google_maps_api.xml  
+```xml
+<resources>
+    <string name="google_maps_key" templateMergeStrategy="preserve" translatable="false">AIzaSyCnp56voFyMZFYG9Vx460URmEnArAGLLOI</string>
+</resources>
+```
+
 # Main Page
+[MainActivity.java](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson11/Sources/app/src/main/java/com/webmobile/androidhardware/MainActivity.java)  
+
+
+
+![Main page](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson11/Documentation/MainPage.png)
 
 # Location
+[LocationActivity.java](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson11/Sources/app/src/main/java/com/webmobile/androidhardware/LocationActivity.java)  
+
+
+
+![Location Map](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson11/Documentation/Map.png)
 
 # Camera
+[CameraActivity.java](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson11/Sources/app/src/main/java/com/webmobile/androidhardware/CameraActivity.java)  
+
+This file did not require any alteration to achieve the desired running state. I suspect the page was intended to require the addition of the onclick to the Take Photo button but this was already implemented in the xml.  
+
+![Initial Camera](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson11/Documentation/PictureInitial.png)
+![Camera Photo](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson11/Documentation/PictureWithPicture.png)
 
 # Audio
+[AudioRecordingActivity.java](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson11/Sources/app/src/main/java/com/webmobile/androidhardware/AudioRecordingActivity.java)  
+
+
+
+![Audio Page](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson11/Documentation/Audio.png)
 
 # Storage
+[StorageActivity.java](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson11/Sources/app/src/main/java/com/webmobile/androidhardware/StorageActivity.java)  
+
+
+
+![Initial Storage](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson11/Documentation/StorageInitial.png)
+![Opened Storage](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson11/Documentation/OpenedStorage.png)
 
 # Issues
 GenyMotion does not have microphone support on a Windows host. I decided to use Vysor as recommended to show my android phone screen, which did have microphone support.
