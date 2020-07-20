@@ -71,14 +71,25 @@ google_maps_api.xml
 # Main Page
 [MainActivity.java](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson11/Sources/app/src/main/java/com/webmobile/androidhardware/MainActivity.java)  
 
-
+This activity did not require any additional code and looks like the following:  
 
 ![Main page](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson11/Documentation/MainPage.png)
 
 # Location
 [LocationActivity.java](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson11/Sources/app/src/main/java/com/webmobile/androidhardware/LocationActivity.java)  
 
+This activity required requesting the GPS location then extracting the latitude and longitude from it to provide the coordinates for mapping:  
 
+```java
+userCurrentLocation.requestLocationUpdates(LocationManager.GPS_PROVIDER, 0, 0,
+    userCurrentLocationListener);
+Location location = userCurrentLocation.getLastKnownLocation(LocationManager.GPS_PROVIDER);
+latitute = location.getLatitude();
+longitude = location.getLongitude();
+userCurrentLocationCorodinates = new LatLng(latitute, longitude);
+```
+
+The resulting map appears as follows:  
 
 ![Location Map](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson11/Documentation/Map.png)
 
