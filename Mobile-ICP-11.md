@@ -104,14 +104,66 @@ This file did not require any alteration to achieve the desired running state. I
 # Audio
 [AudioRecordingActivity.java](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson11/Sources/app/src/main/java/com/webmobile/androidhardware/AudioRecordingActivity.java)  
 
+For this activity, the start recording functionality needed to be added. First, I created the MediaRecorder and setup the source, format, output file and encoding. Then I prepared the recorder and started recording:  
 
+```java
+mRecorder = new MediaRecorder();
+mRecorder.setAudioSource(MediaRecorder.AudioSource.MIC);
+mRecorder.setOutputFormat(MediaRecorder.OutputFormat.THREE_GPP);
+mRecorder.setOutputFile(mFileName);
+Log.e("Record Audio", mFileName);
+mRecorder.setAudioEncoder(MediaRecorder.AudioEncoder.AMR_NB);
+
+try {
+    mRecorder.prepare();
+} catch (IOException e) {
+    Log.e(LOG_TAG, "Prepare failed");
+}
+
+mRecorder.start();
+```
+
+The resulting audio page is shown:  
 
 ![Audio Page](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson11/Documentation/Audio.png)
 
 # Storage
 [StorageActivity.java](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson11/Sources/app/src/main/java/com/webmobile/androidhardware/StorageActivity.java)  
 
+In this activity, I added the functionality to the saveTofile and retrieveFromFile. In the saveTofile, I read from the text from the textbox that the user entered. Then I save this text to a local file:  
 
+```java
+public void saveTofile(View v) throws IOException {
+    // ICP Task4: Write the code to save the text
+    FileOutputStream fos = openFileOutput(FILENAME, Context. MODE_APPEND);
+    String msg = String.valueOf(txt_content.getText());
+    fos.write(msg.getBytes());
+    fos.close();
+}
+```
+
+For the retrieveFromFile, I read from the previously saved file into a stream reader and append each line to the output textbox:  
+
+```java
+public void retrieveFromFile(View v) throws IOException {
+
+    // ICP Task4: Write the code to display the above saved text
+    FileInputStream fis = openFileInput(FILENAME);
+    InputStreamReader inputStreamReader = new InputStreamReader(fis);
+    BufferedReader bufferedReader = new BufferedReader(inputStreamReader);
+    String receiveString= "";
+    StringBuilder stringBuilder = new StringBuilder();
+    while((receiveString = bufferedReader.readLine()) != null){
+        stringBuilder.append(receiveString);
+    }
+    fis.close();
+    String ret = stringBuilder.toString();
+    contenttoDisplay.setText(ret);
+    contenttoDisplay.setVisibility(View.VISIBLE);
+}
+```
+
+The following shows the storage page before and after receiving input:  
 
 ![Initial Storage](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson11/Documentation/StorageInitial.png)
 ![Opened Storage](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson11/Documentation/OpenedStorage.png)
