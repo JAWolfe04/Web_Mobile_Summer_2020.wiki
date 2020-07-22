@@ -33,7 +33,10 @@ https://umkc.box.com/s/v8urrj1lzmbo4vm4ldxhf3ilkkqdegel
 As the app has google-services.json from another user having an unpaid account, try to create one for yourself and update it with your console copy. Remember that for firebase package name at console UI and in your android project need to be the same and hence require extra effort.
 
 # Issues
+No issues occurred during this ICP
 
 # Youtube Video
+[![Video Demonstration](https://img.youtube.com/vi/KkmSyW-aV7o/0.jpg)](https://www.youtube.com/watch?v=KkmSyW-aV7o)
 
 # References
+No references were used in this ICP
