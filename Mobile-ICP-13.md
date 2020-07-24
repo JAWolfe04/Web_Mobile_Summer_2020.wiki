@@ -56,7 +56,10 @@ system.out.println("The time is " + sdfDate.format(now));
 ```
 
 # Issues
+Microphone only works on phone and not emulator thus I used my phone.
 
 # Youtube Video
+[![Video Demonstration](https://img.youtube.com/vi/XT3auj9gaLg/0.jpg)](https://www.youtube.com/watch?v=XT3auj9gaLg)
 
 # References
+No references used for this ICP
