@@ -21,7 +21,7 @@ Create a Medical Assistant Application in the following steps:
 2. As soon as the app opens,it should say hello
 3. Then the user clicks on the mic button to say hello
 4. Once the user said hello, the app should speak, "what is your name?"
-5. Then the user clicks on the mic button to say, "My name is" + <your name>
+5. Then the user clicks on the mic button to say, "My name is" + &lt;your name&gt;
 6. Extract the name of the user and then save it as editor level.
 
 ```java
@@ -41,8 +41,8 @@ NAME = "name";
 | Question                                 | Answer                                                |
 | ---------------------------------------- | ----------------------------------------------------- |
 | I am not feeling good. What should I do? | I can understand. Please tell your symptoms in short. |
-| Thank you, my Medical Assistant          | Thank you too + <user name> + Take care               | 
-| What time is it?                         | The time is + <current time>                          | 
+| Thank you, my Medical Assistant          | Thank you too + &lt;user name&gt; + Take care               | 
+| What time is it?                         | The time is + &lt;current time&gt;                          | 
 | What medicines should I take?            | I think you have a fever. Please take this medicine.  |
 
 **Hint: (Java code to get time)**  
