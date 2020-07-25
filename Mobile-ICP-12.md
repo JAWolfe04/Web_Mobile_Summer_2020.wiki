@@ -211,6 +211,202 @@ public class SampleDBSQLiteHelper extends SQLiteOpenHelper {
 ```
 
 ## Recycler
+[employee_list_item.xml](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson12/Sources/SQLite/app/src/main/res/layout/employee_list_item.xml)  
+[employer_list_item.xml](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson12/Sources/SQLite/app/src/main/res/layout/employer_list_item.xml)  
+[SampleRecyclerViewCursorAdapter.java](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson12/Sources/SQLite/app/src/main/java/com/webmobile/sqlite/SampleRecyclerViewCursorAdapter.java)  
+[SampleJoinRecyclerViewCursorAdapter.java](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson12/Sources/SQLite/app/src/main/java/com/webmobile/sqlite/SampleJoinRecyclerViewCursorAdapter.java)  
+
+These files allow us to smoothly scroll through the potentially large set of the entries in the database. The first step was to setup the employee card for displaying the data for each employee:  
+
+```xml
+<layout xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="12dp"
+        app:cardElevation="12dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="8dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Employee Details" />
+
+            ...
+
+            <TextView
+                android:id="@+id/foundedLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="8dp" />
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+</layout>
+```
+
+Next, we create the list to display the employer information:  
+
+```xml
+<layout>
+    <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="8dp">
+
+        <TextView
+            android:id="@+id/nameLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+
+        <TextView
+            android:id="@+id/descLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+
+        <TextView
+            android:id="@+id/foundedLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+    </LinearLayout>
+</layout>
+```
+
+The SampleRecyclerViewCursorAdapter class retrieves the data from the database using a cursor to show the data from the employee table through the adapter:  
+
+```java
+public class SampleRecyclerViewCursorAdapter extends RecyclerView.Adapter<SampleRecyclerViewCursorAdapter.ViewHolder> {
+
+    Context mContext;
+    Cursor mCursor;
+
+    public SampleRecyclerViewCursorAdapter(Context context, Cursor cursor) {
+
+        mContext = context;
+        mCursor = cursor;
+    }
+
+    public static class ViewHolder extends RecyclerView.ViewHolder {
+        EmployerListItemBinding itemBinding;
+
+        public ViewHolder(View itemView) {
+            super(itemView);
+            itemBinding = DataBindingUtil.bind(itemView);
+        }
+
+        public void bindCursor(Cursor cursor) {
+            itemBinding.nameLabel.setText(cursor.getString(
+                    cursor.getColumnIndexOrThrow(SampleDBContract.Employer.COLUMN_NAME)
+            ));
+            itemBinding.descLabel.setText(cursor.getString(
+                    cursor.getColumnIndexOrThrow(SampleDBContract.Employer.COLUMN_DESCRIPTION)
+            ));
+
+            Calendar calendar = Calendar.getInstance();
+            calendar.setTimeInMillis(cursor.getLong(
+                    cursor.getColumnIndexOrThrow(SampleDBContract.Employer.COLUMN_FOUNDED_DATE)));
+            itemBinding.foundedLabel.setText(new SimpleDateFormat("dd/MM/yyyy").format(calendar.getTime()));
+        }
+    }
+
+    @Override
+    public int getItemCount() {
+        return mCursor.getCount();
+    }
+
+    @Override
+    public void onBindViewHolder(ViewHolder holder, int position) {
+        mCursor.moveToPosition(position);
+        holder.bindCursor(mCursor);
+    }
+
+    @Override
+    public ViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
+        View view = LayoutInflater.from(parent.getContext()).inflate(
+                R.layout.employer_list_item, parent, false);
+        ViewHolder viewHolder = new ViewHolder(view);
+        return viewHolder;
+    }
+}
+```
+
+The SampleJoinRecyclerViewCursorAdapter class allows us to retrieve the data from both employee and employer tables and show them through the adapter using the cursor for the database:  
+
+```java
+public class SampleJoinRecyclerViewCursorAdapter extends RecyclerView.Adapter<SampleJoinRecyclerViewCursorAdapter.ViewHolder> {
+
+    Context mContext;
+    Cursor mCursor;
+
+    public SampleJoinRecyclerViewCursorAdapter(Context context, Cursor cursor) {
+
+        mContext = context;
+        mCursor = cursor;
+    }
+
+    public static class ViewHolder extends RecyclerView.ViewHolder {
+        EmployeeListItemBinding itemBinding;
+
+        public ViewHolder(View itemView) {
+            super(itemView);
+            itemBinding = DataBindingUtil.bind(itemView);
+        }
+
+        public void bindCursor(Cursor cursor) {
+            itemBinding.firstnameLabel.setText(cursor.getString(
+                    cursor.getColumnIndexOrThrow(SampleDBContract.Employee.COLUMN_FIRSTNAME)
+            ));
+            itemBinding.lastnameLabel.setText(cursor.getString(
+                    cursor.getColumnIndexOrThrow(SampleDBContract.Employee.COLUMN_LASTNAME)
+            ));
+            itemBinding.jobDescLabel.setText(cursor.getString(
+                    cursor.getColumnIndexOrThrow(SampleDBContract.Employee.COLUMN_JOB_DESCRIPTION)
+            ));
+
+            Calendar calendar = Calendar.getInstance();
+            calendar.setTimeInMillis(cursor.getLong(
+                    cursor.getColumnIndexOrThrow(SampleDBContract.Employee.COLUMN_DATE_OF_BIRTH)));
+            itemBinding.dobLabel.setText(new SimpleDateFormat("dd/MM/yyyy").format(calendar.getTime()));
+
+            itemBinding.nameLabel.setText(cursor.getString(
+                    cursor.getColumnIndexOrThrow(SampleDBContract.Employer.COLUMN_NAME)
+            ));
+            itemBinding.descLabel.setText(cursor.getString(
+                    cursor.getColumnIndexOrThrow(SampleDBContract.Employer.COLUMN_DESCRIPTION)
+            ));
+
+            calendar.setTimeInMillis(cursor.getLong(
+                    cursor.getColumnIndexOrThrow(SampleDBContract.Employer.COLUMN_FOUNDED_DATE)));
+            itemBinding.foundedLabel.setText(new SimpleDateFormat("dd/MM/yyyy").format(calendar.getTime()));
+        }
+    }
+
+    @Override
+    public int getItemCount() {
+        return mCursor.getCount();
+    }
+
+    @Override
+    public void onBindViewHolder(ViewHolder holder, int position) {
+        mCursor.moveToPosition(position);
+        holder.bindCursor(mCursor);
+    }
+
+    @Override
+    public ViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
+        View view = LayoutInflater.from(parent.getContext()).inflate(
+                R.layout.employee_list_item, parent, false);
+        ViewHolder viewHolder = new ViewHolder(view);
+        return viewHolder;
+    }
+}
+```
 
 ## Employer
 
