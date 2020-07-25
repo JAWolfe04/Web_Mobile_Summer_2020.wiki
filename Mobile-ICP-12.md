@@ -409,19 +409,401 @@ public class SampleJoinRecyclerViewCursorAdapter extends RecyclerView.Adapter<Sa
 ```
 
 ## Employer
+[activity_employer.xml](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson12/Sources/SQLite/app/src/main/res/layout/activity_employer.xml)  
+[EmployerActivity.java](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson12/Sources/SQLite/app/src/main/java/com/webmobile/sqlite/EmployerActivity.java)  
+
+The first part of the employer activity is the creation of the UI which consists of edit boxes and a couple of buttons:  
+
+```xml
+<layout>
+    <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <RelativeLayout
+            android:id="@+id/activity_first"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:paddingBottom="@dimen/activity_vertical_margin"
+            android:paddingLeft="@dimen/activity_horizontal_margin"
+            android:paddingRight="@dimen/activity_horizontal_margin"
+            android:paddingTop="@dimen/activity_vertical_margin"
+            tools:context="com.vijaya.sqlite.EmployerActivity">
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/nameInputLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Company Name">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/nameEditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            ...
+
+            <Button
+                android:id="@+id/saveButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentRight="true"
+                android:layout_below="@id/foundedInputLayout"
+                android:layout_marginBottom="30dp"
+                android:text="@string/save" />
+
+            <Button
+                android:id="@+id/searchButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentLeft="true"
+                android:layout_below="@id/foundedInputLayout"
+                android:layout_marginBottom="30dp"
+                android:text="@string/search" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recycleView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_below="@id/saveButton" />
+
+        </RelativeLayout>
+    </ScrollView>
+</layout>
+```
+
+The next task was to bind the buttons to their respective functions:  
+
+```java
+binding = DataBindingUtil.setContentView(this, R.layout.activity_employer);
+
+binding.recycleView.setLayoutManager(new LinearLayoutManager(this));
+
+binding.saveButton.setOnClickListener(new View.OnClickListener() {
+    @Override
+    public void onClick(View view) {
+        saveToDB();
+    }
+});
+
+binding.searchButton.setOnClickListener(new View.OnClickListener() {
+    @Override
+    public void onClick(View view) {
+        readFromDB();
+    }
+});
+```
+
+Then we create a function to save data to the employer table:  
+```java
+private void saveToDB() {
+    SQLiteDatabase database = new SampleDBSQLiteHelper(this).getWritableDatabase();
+    ContentValues values = new ContentValues();
+    values.put(SampleDBContract.Employer.COLUMN_NAME, binding.nameEditText.getText().toString());
+    values.put(SampleDBContract.Employer.COLUMN_DESCRIPTION, binding.descEditText.getText().toString());
+
+    try {
+        Calendar calendar = Calendar.getInstance();
+        calendar.setTime((new SimpleDateFormat("dd/MM/yyyy")).parse(
+            binding.foundedEditText.getText().toString()));
+        long date = calendar.getTimeInMillis();
+        values.put(SampleDBContract.Employer.COLUMN_FOUNDED_DATE, date);
+    } catch (Exception e) {
+        Log.e(TAG, "Error", e);
+        Toast.makeText(this, "Date is in the wrong format", Toast.LENGTH_LONG).show();
+        return;
+    }
+    long newRowId = database.insert(SampleDBContract.Employer.TABLE_NAME, null, values);
+
+    Toast.makeText(this, "The new Row Id is " + newRowId, Toast.LENGTH_LONG).show();
+}
+```
+
+Finally, we read data from the employer table in the database:  
+
+```java
+private void readFromDB() {
+    String name = binding.nameEditText.getText().toString();
+    String desc = binding.descEditText.getText().toString();
+    long date = 0;
+
+    try {
+        Calendar calendar = Calendar.getInstance();
+        calendar.setTime((new SimpleDateFormat("dd/MM/yyyy")).parse(
+            binding.foundedEditText.getText().toString()));
+        date = calendar.getTimeInMillis();
+    } catch (Exception e) {}
+
+    SQLiteDatabase database = new SampleDBSQLiteHelper(this).getReadableDatabase();
+
+    String[] projection = {
+        SampleDBContract.Employer._ID,
+        SampleDBContract.Employer.COLUMN_NAME,
+        SampleDBContract.Employer.COLUMN_DESCRIPTION,
+        SampleDBContract.Employer.COLUMN_FOUNDED_DATE
+    };
+
+    String selection =
+        SampleDBContract.Employer.COLUMN_NAME + " like ? and " +
+            SampleDBContract.Employer.COLUMN_FOUNDED_DATE + " > ? and " +
+            SampleDBContract.Employer.COLUMN_DESCRIPTION + " like ?";
+
+    String[] selectionArgs = {"%" + name + "%", date + "", "%" + desc + "%"};
+
+    Cursor cursor = database.query(
+        SampleDBContract.Employer.TABLE_NAME,     // The table to query
+        projection,                               // The columns to return
+        selection,                                // The columns for the WHERE clause
+        selectionArgs,                            // The values for the WHERE clause
+        null,                             // don't group the rows
+        null,                              // don't filter by row groups
+        null                              // don't sort
+    );
+
+    binding.recycleView.setAdapter(new SampleRecyclerViewCursorAdapter(this, cursor));
+}
+```
+
+The following show the Employer Activity screenshots of the initial page and completed form:  
+![Initial Employer Page](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson12/Documentation/SQLite%20Employer%20Initial.png)
+![Completed Employer Page](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson12/Documentation/SQLite%20Employer%20Completed.png)
 
 ## Employee
-[Employee.xml]()  
-[Employee.java]()  
+[Employee.xml](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson12/Sources/SQLite/app/src/main/res/layout/activity_employee.xml)  
+[Employee.java](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson12/Sources/SQLite/app/src/main/java/com/webmobile/sqlite/EmployeeActivity.java)  
 
 The first part was to create the page which included several edit boxes, a spinner and 4 buttons:  
 
 ```xml
+<layout>
+    <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <RelativeLayout
+            android:id="@+id/activity_first"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:paddingLeft="@dimen/activity_horizontal_margin"
+            android:paddingTop="@dimen/activity_vertical_margin"
+            android:paddingRight="@dimen/activity_horizontal_margin"
+            android:paddingBottom="@dimen/activity_vertical_margin"
+            tools:context=".EmployeeActivity">
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/firstnameInputLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/employee_first_name">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/firstnameEditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+           ...
+
+            <TextView
+                android:id="@+id/employerTextView"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/employedInputLayout"
+                android:paddingLeft="8dp"
+                android:paddingTop="8dp"
+                android:text="@string/employer_name"
+                android:textSize="16sp" />
+
+            <Spinner
+                android:id="@+id/employerSpinner"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/employerTextView" />
+
+            <Button
+                android:id="@+id/deleteButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/employerSpinner"
+                android:layout_alignParentLeft="true"
+                android:layout_marginBottom="30dp"
+                android:onClick="deleteFromDB"
+                android:text="@string/delete"/>
+
+            <Button
+                android:id="@+id/updateButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/employerSpinner"
+                android:layout_alignParentRight="true"
+                android:layout_marginBottom="30dp"
+                android:onClick="updateToDB"
+                android:text="@string/update"/>
+
+            <Button
+                android:id="@+id/saveButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/updateButton"
+                android:layout_alignParentRight="true"
+                android:layout_marginBottom="30dp"
+                android:onClick="saveToDB"
+                android:text="@string/save" />
+
+            <Button
+                android:id="@+id/searchButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/deleteButton"
+                android:layout_alignParentLeft="true"
+                android:layout_marginBottom="30dp"
+                android:onClick="readFromDB"
+                android:text="@string/search" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recycleView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_below="@id/searchButton" />
+        </RelativeLayout>
+    </ScrollView>
+</layout>
 ```
 
-The next part
+The next part was to first populate the spinner with the employers:  
 
-![Initial Employe Page](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson12/Documentation/SQLite%20Employee%20Initial.png)
+```java
+binding = DataBindingUtil.setContentView(this, R.layout.activity_employee);
+
+binding.recycleView.setLayoutManager(new LinearLayoutManager(this));
+
+String[] queryCols = new String[]{"_id", SampleDBContract.Employer.COLUMN_NAME};
+String[] adapterCols = new String[]{SampleDBContract.Employer.COLUMN_NAME};
+int[] adapterRowViews = new int[]{android.R.id.text1};
+
+SQLiteDatabase database = new SampleDBSQLiteHelper(this).getReadableDatabase();
+Cursor cursor = database.query(
+    SampleDBContract.Employer.TABLE_NAME,     // The table to query
+    queryCols,                                // The columns to return
+    null,                                     // The columns for the WHERE clause
+    null,                                     // The values for the WHERE clause
+    null,                                     // don't group the rows
+    null,                                     // don't filter by row groups
+    null                                      // don't sort
+);
+
+SimpleCursorAdapter cursorAdapter = new SimpleCursorAdapter(
+    this, android.R.layout.simple_spinner_item, cursor, adapterCols, adapterRowViews, 0);
+cursorAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+binding.employerSpinner.setAdapter(cursorAdapter);
+```
+
+Next was to add the ability to save employee information to the employee table:  
+```java
+public void saveToDB(View view) {
+    SQLiteDatabase database = new SampleDBSQLiteHelper(this).getWritableDatabase();
+    ContentValues values = new ContentValues();
+    values.put(SampleDBContract.Employee.COLUMN_FIRSTNAME, binding.firstnameEditText.getText().toString());
+    values.put(SampleDBContract.Employee.COLUMN_LASTNAME, binding.lastnameEditText.getText().toString());
+    values.put(SampleDBContract.Employee.COLUMN_JOB_DESCRIPTION, binding.jobDescEditText.getText().toString());
+    values.put(SampleDBContract.Employee.COLUMN_EMPLOYER_ID,
+        ((Cursor) binding.employerSpinner.getSelectedItem()).getInt(0));
+
+    Log.d("getINT", ((Cursor) binding.employerSpinner.getSelectedItem()).getInt(0) + "");
+    Log.d("getColumnName", ((Cursor) binding.employerSpinner.getSelectedItem()).getColumnName(0));
+
+    try {
+        Calendar calendar = Calendar.getInstance();
+        calendar.setTime((new SimpleDateFormat("dd/MM/yyyy")).parse(
+            binding.dobEditText.getText().toString()));
+        long date = calendar.getTimeInMillis();
+        values.put(SampleDBContract.Employee.COLUMN_DATE_OF_BIRTH, date);
+
+        calendar.setTime((new SimpleDateFormat("dd/MM/yyyy")).parse(
+            binding.employedEditText.getText().toString()));
+        date = calendar.getTimeInMillis();
+        values.put(SampleDBContract.Employee.COLUMN_EMPLOYED_DATE, date);
+    } catch (Exception e) {
+        Log.e(TAG, "Error", e);
+        Toast.makeText(this, "Date is in the wrong format", Toast.LENGTH_LONG).show();
+        return;
+    }
+    long newRowId = database.insert(SampleDBContract.Employee.TABLE_NAME, null, values);
+
+    Toast.makeText(this, "The new Row Id is " + newRowId, Toast.LENGTH_LONG).show();
+}
+```
+
+Then we want to be able to read the data from the employee table into the UI:  
+```java
+public void readFromDB(View view) {
+    String firstname = binding.firstnameEditText.getText().toString();
+    String lastname = binding.lastnameEditText.getText().toString();
+
+    SQLiteDatabase database = new SampleDBSQLiteHelper(this).getReadableDatabase();
+
+    String[] selectionArgs = {"%" + firstname + "%", "%" + lastname + "%"};
+
+    Cursor cursor = database.rawQuery(SampleDBContract.SELECT_EMPLOYEE_WITH_EMPLOYER, selectionArgs);
+    binding.recycleView.setAdapter(new SampleJoinRecyclerViewCursorAdapter(this, cursor));
+}
+```
+
+Next, we need to be able to update employee data:  
+```java
+public void updateToDB(View view) {
+    SQLiteDatabase database = new SampleDBSQLiteHelper(this).getWritableDatabase();
+    ContentValues values = new ContentValues();
+    values.put(SampleDBContract.Employee.COLUMN_JOB_DESCRIPTION, binding.jobDescEditText.getText().toString());
+    values.put(SampleDBContract.Employee.COLUMN_EMPLOYER_ID,
+        ((Cursor) binding.employerSpinner.getSelectedItem()).getInt(0));
+    try {
+        Calendar calendar = Calendar.getInstance();
+        calendar.setTime((new SimpleDateFormat("dd/MM/yyyy")).parse(
+            binding.dobEditText.getText().toString()));
+        long date = calendar.getTimeInMillis();
+        values.put(SampleDBContract.Employee.COLUMN_DATE_OF_BIRTH, date);
+
+        calendar.setTime((new SimpleDateFormat("dd/MM/yyyy")).parse(
+            binding.employedEditText.getText().toString()));
+        date = calendar.getTimeInMillis();
+        values.put(SampleDBContract.Employee.COLUMN_EMPLOYED_DATE, date);
+    } catch (Exception e) {
+        Log.e(TAG, "Error", e);
+        Toast.makeText(this, "Date is in the wrong format", Toast.LENGTH_LONG).show();
+        return;
+    }
+
+    String employeeQuery = SampleDBContract.Employee.COLUMN_FIRSTNAME + "=? AND " +
+        SampleDBContract.Employee.COLUMN_LASTNAME + "=?";
+    String[] employeeArgs = {
+        binding.firstnameEditText.getText().toString(),
+        binding.lastnameEditText.getText().toString()
+    };
+    database.update(SampleDBContract.Employee.TABLE_NAME, values, employeeQuery, employeeArgs);
+}
+```
+
+Finally, we need to be able to remove employee info:  
+```java
+public void deleteFromDB(View view) {
+    SQLiteDatabase database = new SampleDBSQLiteHelper(this).getWritableDatabase();
+    String employeeQuery = SampleDBContract.Employee.COLUMN_FIRSTNAME + "=? AND " +
+                               SampleDBContract.Employee.COLUMN_LASTNAME + "=?";
+    String[] employeeArgs = {
+        binding.firstnameEditText.getText().toString(),
+        binding.lastnameEditText.getText().toString()
+    };
+    database.delete(SampleDBContract.Employee.TABLE_NAME, employeeQuery, employeeArgs);
+}
+```
+
+The following are screenshots of the initial page, the completed form, the resulting search and the result of updating the employee data:  
+
+![Initial Employee Page](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson12/Documentation/SQLite%20Employee%20Initial.png)
 ![Completed Employee Page](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson12/Documentation/SQLite%20Employee%20Completed.png)
 ![Employee Search Page](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson12/Documentation/SQLite%20Employee%20Search.png)
 ![Updated Employee Page](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson12/Documentation/SQLite%20Employer%20Update.png)
