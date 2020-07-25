@@ -810,6 +810,134 @@ The following are screenshots of the initial page, the completed form, the resul
 
 # Firebase
 
+## Project Setup
+[AndroidManifest.xml](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson12/Sources/Firebase/app/src/main/AndroidManifest.xml)  
+[strings.xml](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson12/Sources/Firebase/app/src/main/res/values/strings.xml)  
+[google-services.json](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson12/Sources/Firebase/app/google-services.json)  
+[User.java](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson12/Sources/Firebase/app/src/main/java/com/webmobile/firebase/User.java)  
+
+I added Firebase through the Android Studio Tools, so much of the code for setting it up was automatically created, but I still needed to add the google-services.json. All string localisations were handled in the strings.xml. The first part of the project setup I needed to add was to set the permissions in the AndroidManifest:  
+
+```xml
+<uses-permission android:name="android.permission.INTERNET" />
+<uses-permission android:name="android.permission.GET_ACCOUNTS" />
+<uses-permission android:name="android.permission.READ_PROFILE" />
+<uses-permission android:name="android.permission.READ_CONTACTS" />
+```
+
+Last, I needed to setup the User class to handle the new user information:  
+```java
+public class User {
+    public String name;
+    public String phone;
+    // Default constructor required for calls to
+    // DataSnapshot.getValue(User.class)
+    public User() {
+    }
+
+    public User(String name, String phone) {
+        this.name = name;
+        this.phone = phone;
+    }
+}
+```
+
+## Welcome
+[activity_welcome.xml](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson12/Sources/Firebase/app/src/main/res/layout/activity_welcome.xml)  
+[WelcomeActivity.java](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson12/Sources/Firebase/app/src/main/java/com/webmobile/firebase/WelcomeActivity.java)  
+
+This page is simply 2 buttons centered on the screen navigating to the Sign Up and Sign In activities:  
+```xml
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/balloon_bg"
+    android:paddingLeft="@dimen/activity_horizontal_margin"
+    android:paddingTop="@dimen/activity_vertical_margin"
+    android:paddingRight="@dimen/activity_horizontal_margin"
+    android:paddingBottom="@dimen/activity_vertical_margin"
+    tools:context=".WelcomeActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:background="@drawable/linearlayout_bg"
+        android:orientation="vertical"
+        android:padding="10dp">
+
+        <Button
+            android:id="@+id/btnSignUp"
+            style="@style/DefaultButtonText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="4dp"
+            android:background="@drawable/button_default_bg"
+            android:onClick="redirectToSignUpPage"
+            android:padding="10dp"
+            android:text="Sign Up" />
+
+        <Button
+            android:id="@+id/btnSingIn"
+            style="@style/DefaultButtonText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="4dp"
+            android:background="@drawable/button_default_bg"
+            android:onClick="redirectToSignInPage"
+            android:padding="10dp"
+            android:text="Sign In" />
+    </LinearLayout>
+</RelativeLayout>
+```
+
+The only components added in the java allows the navigation to the respective pages:  
+```java
+public void redirectToSignUpPage(View v) {
+    Intent redirect = new Intent(WelcomeActivity.this, SignUpActivity.class);
+    startActivity(redirect);
+}
+
+public void redirectToSignInPage(View v) {
+    Intent redirect = new Intent(WelcomeActivity.this, LoginActivity.class);
+    startActivity(redirect);
+}
+```
+
+The following is a screenshot of the Welcome page:  
+
+![Welcome Page](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson12/Documentation/Firebase%20Main.png)
+
+## Login
+[activity_login.xml](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson12/Sources/Firebase/app/src/main/res/layout/activity_login.xml)  
+[LoginActivity.java](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson12/Sources/Firebase/app/src/main/java/com/webmobile/firebase/LoginActivity.java)  
+
+![Initial SignIn](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson12/Documentation/Firebase%20Signin%20Initial.png)
+![Completed SignIn](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson12/Documentation/Firebase%20Signin%20Completed.png)
+
+## Sign Up
+[activity_sign_up.xml](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson12/Sources/Firebase/app/src/main/res/layout/activity_sign_up.xml)  
+[SignUpActivity.java](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson12/Sources/Firebase/app/src/main/java/com/webmobile/firebase/SignUpActivity.java)  
+
+![Initial Sign Up](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson12/Documentation/Firebase%20Signup%20Initial.png)
+![Completed Sign Up](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson12/Documentation/Firebase%20Signup%20Completed.png)
+
+## Forgot Password
+[activity_forgot_password.xml](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson12/Sources/Firebase/app/src/main/res/layout/activity_forgot_password.xml)  
+[ForgotPasswordActivity.java](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson12/Sources/Firebase/app/src/main/java/com/webmobile/firebase/ForgotPasswordActivity.java)  
+
+![Initial Forgot Password](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson12/Documentation/Firebase%20Reset%20Initial.png)
+![Completed Forgot Password](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson12/Documentation/Firebase%20Reset%20Completed.png)
+
+## Home
+[activity_home.xml](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson12/Sources/Firebase/app/src/main/res/layout/activity_home.xml)  
+[HomeActivity.java](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson12/Sources/Firebase/app/src/main/java/com/webmobile/firebase/HomeActivity.java)  
+
+![Initial Home Page](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson12/Documentation/Firebase%20Home%20Initial.png)
+![Completed Home Page](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson12/Documentation/Firebase%20Home%20Completed.png)
+![Saved Home Page](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson12/Documentation/Firebase%20Home%20Saved.png)
+
 # Issues
 No issues occurred during this ICP
 
