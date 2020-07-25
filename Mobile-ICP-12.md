@@ -1352,12 +1352,130 @@ The following shows the initial and filled in Sign up activity:
 [activity_forgot_password.xml](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson12/Sources/Firebase/app/src/main/res/layout/activity_forgot_password.xml)  
 [ForgotPasswordActivity.java](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson12/Sources/Firebase/app/src/main/java/com/webmobile/firebase/ForgotPasswordActivity.java)  
 
+The password reset page consists of an email edit box, a button to request a reset and a back button:  
+
 ```xml
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layout_gravity="center"
+    android:background="@drawable/background"
+    android:fitsSystemWindows="true"
+    tools:context=".ForgotPasswordActivity">
+
+    <LinearLayout
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="30dp"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="@dimen/activity_horizontal_margin">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:padding="10dp"
+            android:text="Forgot Password"
+            android:textColor="@android:color/holo_blue_dark"
+            android:textSize="20sp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:gravity="center_horizontal"
+            android:padding="@dimen/activity_horizontal_margin"
+            android:text="@string/forgot_password_msg"
+            android:textColor="@android:color/holo_blue_dark"
+            android:textSize="14sp" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <EditText
+                android:id="@+id/email"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="10dp"
+                android:hint="@string/prompt_email"
+                android:inputType="textEmailAddress"
+                android:textColor="@android:color/black"
+                android:textColorHint="@android:color/darker_gray"
+                android:autofillHints="" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Login Button -->
+        <Button
+            android:id="@+id/btn_reset_password"
+            style="@style/DefaultButtonText"
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dip"
+            android:background="@drawable/button_default_bg"
+            android:onClick="resetPassword"
+            android:text="Reset Password" />
+
+        <Button
+            android:id="@+id/btn_back"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@null"
+            android:onClick="goBack"
+            android:text="Go Back"
+            android:textColor="@android:color/holo_blue_dark" />
+    </LinearLayout>
+
+    <ProgressBar
+        android:id="@+id/progressBar"
+        android:layout_width="30dp"
+        android:layout_height="30dp"
+        android:layout_gravity="center|bottom"
+        android:layout_marginBottom="20dp"
+        android:visibility="gone" />
+</RelativeLayout>
 ```
+
+The first part is to handle the back button navigation:  
 
 ```java
+public void goBack(View v) {
+        Intent redirect = new Intent(ForgotPasswordActivity.this, WelcomeActivity.class);
+        startActivity(redirect);
+    }
 ```
 
+Then the reset request button functionality must send the request to Firebase:  
+
+```java
+public void resetPassword(View v) {
+    String email = inputEmail.getText().toString().trim();
+
+    if (TextUtils.isEmpty(email)) {
+        Toast.makeText(getApplication(), "Enter your registered email id", Toast.LENGTH_SHORT).show();
+        return;
+    }
+
+    auth.sendPasswordResetEmail(email)
+        .addOnCompleteListener(new OnCompleteListener<Void>() {
+        @Override
+        public void onComplete(@NonNull Task<Void> task) {
+            if (task.isSuccessful()) {
+                Toast.makeText(ForgotPasswordActivity.this, "We have sent you instructions to reset your password!", Toast.LENGTH_SHORT).show();
+            } else {
+                Toast.makeText(ForgotPasswordActivity.this, "Failed to send reset email!", Toast.LENGTH_SHORT).show();
+            }
+        }
+    });
+}
+```
+
+The following are screenshots of the initial and completed Password Reset Activities:  
 
 ![Initial Forgot Password](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson12/Documentation/Firebase%20Reset%20Initial.png)
 ![Completed Forgot Password](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson12/Documentation/Firebase%20Reset%20Completed.png)
@@ -1366,11 +1484,232 @@ The following shows the initial and filled in Sign up activity:
 [activity_home.xml](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson12/Sources/Firebase/app/src/main/res/layout/activity_home.xml)  
 [HomeActivity.java](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson12/Sources/Firebase/app/src/main/java/com/webmobile/firebase/HomeActivity.java)  
 
+The home page consists of edit boxes for a name and phone number and two buttons to save the name/phone number pair and a logout:  
+
 ```xml
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/activity_main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/background"
+    android:orientation="vertical"
+    android:paddingLeft="@dimen/activity_horizontal_margin"
+    android:paddingTop="@dimen/activity_vertical_margin"
+    android:paddingRight="@dimen/activity_horizontal_margin"
+    android:paddingBottom="@dimen/activity_vertical_margin"
+    tools:context=".HomeActivity">
+
+    <TextView
+        android:id="@+id/txt_user"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:paddingTop="@dimen/activity_horizontal_margin"
+        android:paddingBottom="@dimen/activity_horizontal_margin"
+        android:textColor="@android:color/holo_blue_dark"
+        android:textSize="20sp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <EditText
+                android:id="@+id/name"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Name"
+                android:inputType="textCapWords"
+                android:maxLines="1"
+                android:textColor="@android:color/holo_blue_dark"
+                android:autofillHints="" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <EditText
+                android:id="@+id/phone"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Phone"
+                android:inputType="textPhonetic"
+                android:maxLines="1"
+                android:textColor="@android:color/holo_blue_dark"
+                android:autofillHints="" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <Button
+            android:id="@+id/btn_save"
+            style="?android:textAppearanceSmall"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@color/colorPrimary"
+            android:text="@string/save_profile"
+            android:onClick="saveProfile"
+            android:textColor="@android:color/white"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btn_logout"
+            style="?android:textAppearanceSmall"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@color/colorPrimary"
+            android:text="@string/logout"
+            android:onClick="logout"
+            android:textColor="@android:color/white"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+</LinearLayout>
 ```
 
+The first step is to setup the Firebase settings and set the appropriate toggle state for the save button:  
 ```java
+protected void onCreate(Bundle savedInstanceState) {
+    super.onCreate(savedInstanceState);
+    setContentView(R.layout.activity_home);
+
+    // Displaying toolbar icon
+    getSupportActionBar().setDisplayShowHomeEnabled(true);
+    getSupportActionBar().setIcon(R.mipmap.ic_launcher);
+
+    txtDetails = (TextView) findViewById(R.id.txt_user);
+    inputName = (EditText) findViewById(R.id.name);
+    inputPhone = (EditText) findViewById(R.id.phone);
+    btnSave = (Button) findViewById(R.id.btn_save);
+
+    mFirebaseInstance = FirebaseDatabase.getInstance();
+
+    // get reference to 'users' node
+    mFirebaseDatabase = mFirebaseInstance.getReference("users");
+
+    // store app title to 'app_title' node
+    mFirebaseInstance.getReference("app_title").setValue("Realtime Database");
+
+    // app_title change listener
+    mFirebaseInstance.getReference("app_title").addValueEventListener(new ValueEventListener() {
+        @Override
+        public void onDataChange(DataSnapshot dataSnapshot) {
+            Log.e(TAG, "App title updated");
+
+            String appTitle = dataSnapshot.getValue(String.class);
+
+            // update toolbar title
+            getSupportActionBar().setTitle(appTitle);
+        }
+
+        @Override
+        public void onCancelled(DatabaseError error) {
+            // Failed to read value
+            Log.e(TAG, "Failed to read app title value.", error.toException());
+        }
+    });
+
+    toggleButton();
+}
+
+private void toggleButton() {
+    if (TextUtils.isEmpty(userId)) {
+        btnSave.setText("Save");
+    } else {
+        btnSave.setText("Update");
+    }
+}
 ```
+
+Then we add the functionality to the save button to either save then entry or update it:
+
+```java
+public void saveProfile(View view) {
+    String name = inputName.getText().toString();
+    String phone = inputPhone.getText().toString();
+
+    // Check for already existed userId
+    if (TextUtils.isEmpty(userId)) {
+        createUser(name, phone);
+    } else {
+        updateUser(name, phone);
+    }
+}
+
+private void createUser(String name, String phone) {
+    if (TextUtils.isEmpty(userId)) {
+        userId = mFirebaseDatabase.push().getKey();
+    }
+    User user = new User(name, phone);
+    mFirebaseDatabase.child(userId).setValue(user);
+    addUserChangeListener();
+}
+
+private void updateUser(String name, String phone) {
+    // updating the user via child nodes
+    if (!TextUtils.isEmpty(name))
+        mFirebaseDatabase.child(userId).child("name").setValue(name);
+
+    if (!TextUtils.isEmpty(phone))
+        mFirebaseDatabase.child(userId).child("phone").setValue(phone);
+}
+```
+
+Then we create a function to keep the data on-screen updated:  
+
+```java
+private void addUserChangeListener() {
+    // User data change listener
+    mFirebaseDatabase.child(userId).addValueEventListener(new ValueEventListener() {
+        @Override
+        public void onDataChange(DataSnapshot dataSnapshot) {
+            User user = dataSnapshot.getValue(User.class);
+
+            // Check for null
+            if (user == null) {
+                Log.e(TAG, "User data is null!");
+                return;
+            }
+            Log.e(TAG, "User data is changed!" + user.name + ", " + user.phone);
+
+            // Display newly updated name and phone
+            txtDetails.setText(user.name + ", " + user.phone);
+
+            // clear edit text
+            inputName.setText("");
+            inputPhone.setText("");
+            toggleButton();
+        }
+
+        @Override
+        public void onCancelled(DatabaseError error) {
+            // Failed to read value
+            Log.e(TAG, "Failed to read user", error.toException());
+        }
+    });
+}
+```
+
+Finally, I added the functionality to logoff:  
+
+```java
+public void logout(View view) {
+    try {
+        FirebaseAuth.getInstance().signOut();
+        finish();
+    } catch (Exception e) {
+        Log.e(TAG, "Unable to contact authorization server");
+    }
+}
+```
+
+The following show the initial Home page, filled out Home page and a save Home page:  
 
 ![Initial Home Page](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson12/Documentation/Firebase%20Home%20Initial.png)
 ![Completed Home Page](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson12/Documentation/Firebase%20Home%20Completed.png)
