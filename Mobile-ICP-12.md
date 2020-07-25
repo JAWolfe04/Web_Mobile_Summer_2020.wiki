@@ -913,12 +913,437 @@ The following is a screenshot of the Welcome page:
 [activity_login.xml](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson12/Sources/Firebase/app/src/main/res/layout/activity_login.xml)  
 [LoginActivity.java](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson12/Sources/Firebase/app/src/main/java/com/webmobile/firebase/LoginActivity.java)  
 
+The login activity consists of email and password edit boxes and buttons to sign in, reset password or sign up:  
+
+```xml
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/background"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:paddingLeft="@dimen/activity_horizontal_margin"
+    android:paddingTop="@dimen/activity_vertical_margin"
+    android:paddingRight="@dimen/activity_horizontal_margin"
+    android:paddingBottom="@dimen/activity_vertical_margin"
+    tools:context=".LoginActivity">
+
+    <!-- Login progress -->
+    <ProgressBar
+        android:id="@+id/login_progress"
+        style="?android:attr/progressBarStyleLarge"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
+        android:visibility="gone" />
+
+    <ScrollView
+        android:id="@+id/login_form"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:id="@+id/email_login_form"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <AutoCompleteTextView
+                    android:id="@+id/email"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/prompt_email"
+                    android:inputType="textEmailAddress"
+                    android:maxLines="1"
+                    android:singleLine="true" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <EditText
+                    android:id="@+id/password"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/prompt_password"
+                    android:imeActionId="@+id/login"
+                    android:imeActionLabel="@string/action_sign_in_short"
+                    android:imeOptions="actionUnspecified"
+                    android:inputType="textPassword"
+                    android:maxLines="1"
+                    android:singleLine="true"
+                    tools:ignore="InvalidImeActionId" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <Button
+                android:id="@+id/email_sign_in_button"
+                style="?android:textAppearanceSmall"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:onClick="attemptLogin"
+                android:text="@string/action_sign_in"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btn_reset_password"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dip"
+                android:background="@null"
+                android:onClick="redirectToForgotPasswordPage"
+                android:text="@string/forgot_password"
+                android:textAllCaps="false"
+                android:textColor="@android:color/holo_blue_dark" />
+
+            <!-- Link to Login Screen -->
+
+            <Button
+                android:id="@+id/btn_signup"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dip"
+                android:background="@null"
+                android:onClick="redirectToSignUpPage"
+                android:text="@string/signup"
+                android:textAllCaps="false"
+                android:textColor="@android:color/holo_blue_dark"
+                android:textSize="15sp" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
+```
+
+First the methods linking to the appropriate locations for Sign up and reset password are defined:  
+
+```java
+public void redirectToSignUpPage(View v) {
+    Intent redirect = new Intent(LoginActivity.this, SignUpActivity.class);
+    startActivity(redirect);
+}
+
+public void redirectToForgotPasswordPage(View v) {
+    Intent redirect = new Intent(LoginActivity.this, ForgotPasswordActivity.class);
+    startActivity(redirect);
+}
+```
+
+Then a method is bound to the Sign in button and attempts to verify the username/password combo:   
+
+```java
+public void attemptLogin(View v) {
+
+    // Reset errors.
+    mEmailView.setError(null);
+    mPasswordView.setError(null);
+
+    // Store values at the time of the login attempt.
+    String email = mEmailView.getText().toString();
+    String password = mPasswordView.getText().toString();
+
+    // Check for a valid password, if the user entered one.
+    if (!TextUtils.isEmpty(password) && !isPasswordValid(password)) {
+        mPasswordView.setError(getString(R.string.error_invalid_password));
+    }
+
+    // Check for a valid email address.
+    if (TextUtils.isEmpty(email)) {
+        mEmailView.setError(getString(R.string.error_field_required));
+    } else if (!isEmailValid(email)) {
+        mEmailView.setError(getString(R.string.error_invalid_email));
+    }
+
+    //authenticate user
+    auth.signInWithEmailAndPassword(email, password)
+        .addOnCompleteListener(LoginActivity.this, new OnCompleteListener<AuthResult>() {
+            @Override
+            public void onComplete(@NonNull Task<AuthResult> task) {
+
+            if (!task.isSuccessful()) {
+                // there was an error
+                Toast.makeText(LoginActivity.this, getString(R.string.auth_fail_msg), Toast.LENGTH_LONG).show();
+            } else {
+                Intent intent = new Intent(LoginActivity.this, HomeActivity.class);
+                startActivity(intent);
+                finish();
+            }
+        }
+    });
+}
+
+private boolean isEmailValid(String email) {
+    return email.contains("@");
+}
+
+private boolean isPasswordValid(String password) {
+    return password.length() > 4;
+}
+```
+
+The following shows the Sign-in page both empty and filled out:  
+
 ![Initial SignIn](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson12/Documentation/Firebase%20Signin%20Initial.png)
 ![Completed SignIn](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson12/Documentation/Firebase%20Signin%20Completed.png)
 
 ## Sign Up
 [activity_sign_up.xml](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson12/Sources/Firebase/app/src/main/res/layout/activity_sign_up.xml)  
 [SignUpActivity.java](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson12/Sources/Firebase/app/src/main/java/com/webmobile/firebase/SignUpActivity.java)  
+
+The UI for this activity consists of edit boxes for the first and last names, email and password, a user image and a button to submit the sign up:  
+
+```xml
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/background"
+    android:paddingLeft="@dimen/activity_horizontal_margin"
+    android:paddingTop="@dimen/activity_vertical_margin"
+    android:paddingRight="@dimen/activity_horizontal_margin"
+    android:paddingBottom="@dimen/activity_vertical_margin"
+
+    tools:context=".SignUpActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:orientation="vertical">
+
+        <GridLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingBottom="10dp">
+
+            <LinearLayout
+                android:layout_width="190dp"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingRight="5dp">
+
+                <EditText
+                    android:id="@+id/etFirstName"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:background="@drawable/edittext_top_bg"
+                    android:drawableRight="@drawable/user"
+                    android:hint="  First Name"
+                    android:textColorHint="#bbbbbb" />
+
+                <EditText
+                    android:id="@+id/etLastName"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:layout_marginTop="30dp"
+                    android:background="@drawable/edittext_top_bg"
+                    android:drawableRight="@drawable/user"
+                    android:hint="  Last Name"
+                    android:textColorHint="#bbbbbb" />
+            </LinearLayout>
+
+            <ImageView
+                android:id="@+id/ivUserImage"
+                android:layout_width="150dp"
+                android:layout_height="133dp"
+                android:onClick="onClickOfPhotoButton"
+                android:src="@drawable/takepictureicon" />
+        </GridLayout>
+
+        <EditText
+            android:id="@+id/etEmail"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginBottom="10dp"
+            android:background="@drawable/edittext_top_bg"
+            android:drawableRight="@drawable/email"
+            android:hint="Email"
+            android:padding="10dp"
+            android:textColorHint="#bbbbbb" />
+
+        <EditText
+            android:id="@+id/etPass"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="-2dp"
+            android:layout_marginBottom="10dp"
+            android:background="@drawable/edittext_bottom_bg"
+            android:drawableRight="@drawable/password"
+            android:hint="Password"
+            android:inputType="numberPassword"
+            android:padding="10dp"
+            android:textColorHint="#bbbbbb" />
+
+        <Button
+            android:id="@+id/btnSingIn"
+            style="@style/DefaultButtonText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="4dp"
+            android:background="@drawable/button_default_bg"
+            android:onClick="onSignUp"
+            android:padding="10dp"
+            android:text="Create Account" />
+    </LinearLayout>
+</RelativeLayout>
+```
+
+First, the handling of the click of the user image button is created:  
+
+```java
+public void onClickOfPhotoButton(View v) {
+    //This code redirects to the photo activity.
+    selectImage();
+}
+
+private void selectImage() {
+    final CharSequence[] items = { "Take Photo", "Choose from Library", "Cancel" };
+    AlertDialog.Builder builder = new AlertDialog.Builder(SignUpActivity.this);
+    builder.setTitle("Add Photo!");
+    builder.setItems(items, new DialogInterface.OnClickListener() {
+        @Override
+        public void onClick(DialogInterface dialog, int item) {
+            //boolean result=Utility.checkPermission(SignUpActivity.this);
+            boolean result=true;
+            if (items[item].equals("Take Photo")) {
+                userChoosenTask="Take Photo";
+                if(result)
+                    cameraIntent();
+            } else if (items[item].equals("Choose from Library")) {
+                userChoosenTask="Choose from Library";
+                if(result)
+                    galleryIntent();
+            } else if (items[item].equals("Cancel")) {
+                dialog.dismiss();
+            }
+        }
+    });
+    builder.show();
+}
+
+private void cameraIntent()
+{
+    Intent intent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
+    startActivityForResult(intent, REQUEST_CAMERA);
+}
+
+private void galleryIntent()
+{
+    Intent intent = new Intent();
+    intent.setType("image/*");
+    intent.setAction(Intent.ACTION_GET_CONTENT);//
+    startActivityForResult(Intent.createChooser(intent, "Select File"),SELECT_FILE);
+}
+```
+
+Next, we handle the selected options:  
+```java
+@Override
+public void onActivityResult(int requestCode, int resultCode, Intent data) {
+    super.onActivityResult(requestCode, resultCode, data);
+    if (resultCode == Activity.RESULT_OK) {
+        if (requestCode == SELECT_FILE) {
+            onSelectFromGalleryResult(data);
+        }else if (requestCode == REQUEST_CAMERA) {
+            onCaptureImageResult(data);
+        }
+    }
+}
+
+private void onSelectFromGalleryResult(Intent data) {
+    Bitmap bm=null;
+    if (data != null) {
+        try {
+            bm = MediaStore.Images.Media.getBitmap(getApplicationContext().getContentResolver(), data.getData());
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+    this.userPhoto=bm;
+    userImage.setImageBitmap(bm);
+}
+
+private void onCaptureImageResult(Intent data) {
+    Bitmap thumbnail = (Bitmap) data.getExtras().get("data");
+    ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+    thumbnail.compress(Bitmap.CompressFormat.JPEG, 90, bytes);
+
+    File destination = new File(Environment.getExternalStorageDirectory(),
+        System.currentTimeMillis() + ".jpg");
+
+    FileOutputStream fo;
+    try {
+        destination.createNewFile();
+        fo = new FileOutputStream(destination);
+        fo.write(bytes.toByteArray());
+        fo.close();
+    } catch (FileNotFoundException e) {
+        e.printStackTrace();
+    } catch (IOException e) {
+        e.printStackTrace();
+    }
+    this.userPhoto=thumbnail;
+    userImage.setImageBitmap(thumbnail);
+}
+```
+
+Finally, we handle user sign up:  
+
+```java
+public void onSignUp(View v)
+{
+    //add the sign up details to firebase
+    String email = inputEmail.getText().toString().trim();
+    String password = inputPassword.getText().toString().trim();
+
+    if (TextUtils.isEmpty(email)) {
+        Toast.makeText(getApplicationContext(), "Enter email address!", Toast.LENGTH_SHORT).show();
+        return;
+    }
+
+    if (TextUtils.isEmpty(password)) {
+        Toast.makeText(getApplicationContext(), "Enter password!", Toast.LENGTH_SHORT).show();
+        return;
+    }
+
+    if (password.length() < 6) {
+        Toast.makeText(getApplicationContext(), "Password too short, enter minimum 6 characters!", Toast.LENGTH_SHORT).show();
+        return;
+    }
+
+    if (true) {
+        Toast.makeText(getApplicationContext(), "inside firebase sign up ", Toast.LENGTH_SHORT).show();
+    }
+    //create user
+    auth.createUserWithEmailAndPassword(email, password)
+        .addOnCompleteListener(SignUpActivity.this, new OnCompleteListener<AuthResult>() {
+        @Override
+        public void onComplete(@NonNull Task<AuthResult> task) {
+            Toast.makeText(SignUpActivity.this, "createUserWithEmail:onComplete:" + task.isSuccessful(), Toast.LENGTH_SHORT).show();
+            // If sign in fails, display a message to the user. If sign in succeeds
+            // the auth state listener will be notified and logic to handle the
+            // signed in user can be handled in the listener.
+            if (!task.isSuccessful()) {
+                Toast.makeText(SignUpActivity.this, "Authentication failed." + task.getException(),
+                Toast.LENGTH_SHORT).show();
+            } else {
+                startActivity(new Intent(SignUpActivity.this, LoginActivity.class));
+                finish();
+            }
+        }
+    });
+}
+```
+
+The following shows the initial and filled in Sign up activity:  
 
 ![Initial Sign Up](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson12/Documentation/Firebase%20Signup%20Initial.png)
 ![Completed Sign Up](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson12/Documentation/Firebase%20Signup%20Completed.png)
@@ -927,12 +1352,25 @@ The following is a screenshot of the Welcome page:
 [activity_forgot_password.xml](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson12/Sources/Firebase/app/src/main/res/layout/activity_forgot_password.xml)  
 [ForgotPasswordActivity.java](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson12/Sources/Firebase/app/src/main/java/com/webmobile/firebase/ForgotPasswordActivity.java)  
 
+```xml
+```
+
+```java
+```
+
+
 ![Initial Forgot Password](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson12/Documentation/Firebase%20Reset%20Initial.png)
 ![Completed Forgot Password](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson12/Documentation/Firebase%20Reset%20Completed.png)
 
 ## Home
 [activity_home.xml](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson12/Sources/Firebase/app/src/main/res/layout/activity_home.xml)  
 [HomeActivity.java](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson12/Sources/Firebase/app/src/main/java/com/webmobile/firebase/HomeActivity.java)  
+
+```xml
+```
+
+```java
+```
 
 ![Initial Home Page](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson12/Documentation/Firebase%20Home%20Initial.png)
 ![Completed Home Page](https://github.com/JAWolfe04/Web_Mobile_Summer_2020/blob/master/Mobile/Mobile_Lesson12/Documentation/Firebase%20Home%20Completed.png)
